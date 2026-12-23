@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railform - Indian Rail Concepts</title>
+<style>STYLE</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Interactive railway coach. Drag to orbit, scroll to zoom and right-drag to pan."></canvas>
+<header>
+<a class="brand" href="index.html" style="text-decoration:none;color:inherit"><svg viewBox="0 0 48 34" width="45" height="32" fill="currentColor"><path d="M1 25 13 5Q15 2 19 2H45L40 10H20L11 25Z"/><path d="M13 31 23 14H38L33 22H28L35 31H24L21 27L19 31Z" fill="#ed5824"/></svg>Railform</a>
+<div class="divider"></div><span class="series">Indian Rail Concepts</span>
+<div class="actions"><button id="service">Sleepers</button><button id="summer">45°C study</button><button id="notes" aria-label="Design notes"><i data-i="book"></i><span>Design notes</span></button><button id="download"><i data-i="download"></i><span>Export GLB</span></button></div>
+</header>
+<main>
+<div class="intro"><div class="overline"><b></b><span id="reference"></span></div>
+<h1></h1>
+<div id="specs"></div></div>
+<div class="segments"><button id="outside" aria-pressed="true"><i data-i="box"></i>Exterior</button><button id="inside" aria-pressed="false"><i data-i="layers"></i>Cutaway</button><button id="walk"><i data-i="walk"></i>Walk inside</button></div>
+<button id="paint" aria-pressed="false"><i data-i="paint"></i><span>Contrast doors</span><b></b></button>
+<div class="tools">
+<button id="plus" aria-label="Zoom in" title="Zoom in"><i data-i="plus"></i></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out"><i data-i="minus"></i></button>
+<hr>
+<button id="reset" aria-label="Reset view" title="Reset view"><i data-i="reset"></i></button>
+<button id="expand" aria-label="Fullscreen" title="Fullscreen"><i data-i="expand"></i></button>
+</div>
+<div id="status" role="status">Preparing the models...</div>
+</main>
+<footer>
+<nav id="models" aria-label="Select coach"></nav>
+<div class="help"><i data-i="mouse"></i><span>Drag to orbit</span><em></em>Scroll to zoom<em></em>Right-drag to pan</div>
+<div class="views"><button id="view" aria-label="Camera views"><i data-i="camera"></i><span>Camera</span><i data-i="up"></i></button>
+<div id="camera" hidden><button data-view="perspective">Perspective</button><button data-view="side">Side</button><button data-view="front">Front</button><button data-view="top">Top</button><button id="trio">Three-car set</button></div></div>
+</footer>
+<section id="passenger" hidden>
+  <div class="walkbar">
+    <div class="carselect"><i data-i="walk"></i><select id="coach" aria-label="Jump to coach">
+      <option>Vande Aero / Cab</option><option>Vande Neel / AC</option><option>Vande Vayu / Non-AC</option>
+    </select></div>
+    <button id="exit"><i data-i="close"></i>Exit walk</button>
+  </div>
+  <div class="navigation">
+    <div class="walking">
+      <button data-move id="back" aria-label="Walk backwards" title="Hold to walk backwards"><i data-i="down"></i></button>
+      <button data-move id="ahead" aria-label="Walk forward" title="Hold to walk forward"><i data-i="up"></i></button>
+      <button id="reverse" title="Turn around" aria-label="Turn around"><i data-i="turn"></i></button>
+      <button id="recenter" title="Return to the aisle entrance" aria-label="Return to the aisle entrance"><i data-i="reset"></i></button>
+      <button id="seat"><i data-i="seat"></i><span>Window seat</span></button>
+    </div>
+    <div id="walkHint"></div>
+  </div>
+</section>
+<section id="sleepbar" hidden>
+  <button id="dayMode" aria-pressed="false">Sit</button><input type="range" min="0" max="100" step="1" id="conversion" value="100" aria-label="Seat to bed conversion" title="Drag to inspect the folding mechanism"><button id="nightMode" aria-pressed="true">Sleep</button><output id="phase" for="conversion">Berths</output>
+  <select id="sleepView" aria-label="Passenger viewpoint"><option value="aisle">Aisle</option><option value="bay">Inside bay</option><option value="lower">Lower berth</option><option value="middle" hidden>Middle berth</option><option value="upper">Upper berth</option><option value="side">Side berth</option><option value="carriage">Side mechanism</option></select>
+  <button id="roomType" hidden>Coupé</button><button id="privacy" hidden>Close doors</button>
+</section>
+<section id="windowBar"  hidden aria-label="Non-AC window controls">
+  <select id="bay" aria-label="Choose window"><option value="all">All windows</option><option value="here" id="here" hidden>My window</option></select>
+  <button id="shut">Close</button>
+  <input id="lift" type="range" aria-label="Window opening percentage" min="0" max="100" step="5" value="100">
+  <button id="raise">Open</button>
+  <output id="liftValue" for="lift"></output>
+  <button id="flow" aria-pressed="false">Airflow</button>
+</section>
+<aside id="legend" hidden>
+  <div><b>Fresh air</b> <span id="supplyLabel"></span></div>
+  <div><b>Exhaust</b> <span id="extractLabel"></span></div>
+  <small id="airState"></small><button id="studyLink"></button>
+</aside>
+<dialog id="details"><button id="close" aria-label="Close"><i data-i="close"></i></button><div id="copy"></div></dialog>
+FLOWSTUDY
+SUMMERSTUDY
+<script>APP</script>
+</body>
+</html>

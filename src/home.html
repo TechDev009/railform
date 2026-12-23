@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railform | Indian rail design studio</title>
+<meta name="description" content="Explore seven Indian rail vehicle concepts in 3D. Walk through chair cars and convertible sleepers, inspect berth motion and review the limits of non-AC ventilation.">
+<meta name="theme-color" content="#f3f5f6">
+<link rel="preload" as="image" href="previews/Aero.webp">
+<style>PAGE_STYLE</style>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="#fleet"><svg viewBox="0 0 48 34" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M1 25 13 5Q15 2 19 2H45L40 10H20L11 25Z"/><path d="M13 31 23 14H38L33 22H28L35 31H24L21 27L19 31Z" fill="#ec5222"/></svg>Railform</a>
+<nav><a href="#fleet">Fleet</a><a href="#interiors">Interiors</a><a href="#conversion">Berth design</a><a href="#climate">Ventilation</a><a href="#files">Downloads</a></nav>
+<a class="btn" href="Railform-Design-Brief.pdf"><i data-icon="document"></i>Design brief <span>PDF</span></a>
+</div></header>
+<main>
+<section id="fleet">
+<div class="wrap hero">
+<div class="identity">
+<div class="kicker">Indian rail concepts <b id="serial"></b></div>
+<h1>Vande <span id="model">Aero</span></h1>
+<div class="role"><b id="role"></b><span id="class"></span></div>
+<p id="intro"></p>
+<div class="actions"><a class="btn primary" id="board"><i data-icon="walk"></i>Walk inside</a><a class="btn outline" id="studio">Full studio <i data-icon="open"></i></a></div>
+</div>
+<div class="viewport">
+<div class="views segmented"><button data-camera="perspective" aria-pressed="true"><i data-icon="box"></i>Exterior</button><button data-camera="cut"><i data-icon="cut"></i>Cutaway</button><button data-camera="side"><i data-icon="side"></i>Side</button></div>
+<div id="stage"><img src="previews/Aero.webp" alt="Vande Aero driving trailer" id="poster"></div>
+<div class="stage-footer row"><div id="hint" aria-live="polite"></div>
+<div class="tools"><button data-action="out" aria-label="Zoom out">−</button><button data-action="in" aria-label="Zoom in">+</button><button data-action="reset" aria-label="Reset camera"><i data-icon="reset"></i></button><button data-action="expand" aria-label="Expand 3D viewer"><i data-icon="expand"></i></button></div></div>
+</div>
+<noscript>Enable JavaScript for the 3D viewer or open the design brief above.</noscript>
+</div>
+<div class="rail"><div class="wrap"><div id="choices" aria-label="Select a vehicle"></div></div></div>
+</section>
+
+<section class="wrap block" id="specifications">
+<div class="section-head"><div><div class="kicker">01 / Vehicle layout</div><h2 id="specTitle"></h2></div><p id="detail"></p></div>
+<div class="drawing"><div class="row micro"><span id="drawingTitle"></span><a id="downloadModel" download>Download GLB <i data-icon="down"></i></a></div>
+<div class="profile"><div class="dim">24,000 mm <span>coupling pitch</span></div><img id="profile" alt="Side elevation"><div class="dim bottom">14,900 mm <span>bogie centres</span></div></div>
+</div>
+<div class="specs" id="facts"></div>
+<p class="note">Nominal LHB reference dimensions. The perspective render is illustrative. Fittings, running clearances and swept envelopes need separate checks. <a href="https://swr.indianrailways.gov.in/swr-view/HQ/Head%20Quarter/1387865915900-C%26W%20HAND%20BOOK.pdf#page=94">South Western Railway handbook ↗</a></p>
+<div class="formations"><a href="Studio.html#day-set">Day formation <span>3 cars / 72 m / 193 seats</span><i data-icon="open"></i></a><a href="Studio.html#sleep-set">Overnight formation <span>5 cars / 120 m / 200 berths + 44 seats</span><i data-icon="open"></i></a></div>
+</section>
+
+<section id="interiors" class="light block"><div class="wrap">
+<div class="section-head"><div><div class="kicker">02 / Passenger experience</div><h2>Inside the coach</h2></div><p>Compare each cabin from passenger height. In the walkthrough, drag to look around and use the arrows or WASD to move along the aisle.</p></div>
+<div class="row roomnav"><div class="segmented" id="cabins"></div><div class="segmented" id="times"><button data-time="day">Seating</button><button data-time="night">Berths</button></div></div>
+<figure><img loading="lazy" id="saloon" alt=""><figcaption><div><div id="interiorClass" class="micro"></div><h3 id="interiorName"></h3></div><a id="enter" class="btn white">Enter coach <i data-icon="open"></i></a></figcaption></figure>
+<div class="roomtext row"><p id="interiorCopy"></p><a class="link" href="Compare.html">Compare interiors <i data-icon="open"></i></a></div>
+</div></section>
+
+<section id="conversion" class="wrap block">
+<div class="section-head"><div><div class="kicker">03 / Furniture kinematics</div><h2>From seat to sleeper</h2></div><p>Drag the slider to move the actual seat components. Open the 3D view at any point to check the space around the moving panel.</p></div>
+<div class="split">
+<div class="diagram">
+<div class="row"><small id="view"></small><small id="phase"></small></div>
+<svg viewBox="-1240 -50 2480 1870" role="img" aria-label="Section of moving seat and berth components">
+<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" stroke="#29455A" fill="none" stroke-width="2"/></pattern></defs>
+<path d="M-1200 -30H1200V1750H-1200Z" fill="url(#grid)"/>
+<g id="parts" transform="translate(0 1740) scale(1000 -1000) translate(0 -1.303)"></g>
+</svg>
+<div class="row"><button id="sit">Sit</button><input id="travel" type="range" value="41" min="0" max="100" aria-label="Conversion progress"><button id="sleep">Sleep</button></div>
+</div>
+<div class="text">
+<div class="segmented"><button data-mode="3">3A &amp; SL</button><button data-mode="2">2A</button><button data-mode="1">1A</button><button data-mode="0">Side berth</button></div>
+<h3 id="name"></h3><p id="explain"></p><dl id="numbers"></dl><p id="limits" class="note"></p>
+<div class="actions"><a id="walk" class="btn"></a><a href="Conversion.html" class="link">Full section ↗</a></div>
+</div></div>
+</section>
+
+<section id="climate" class="dark block"><div class="wrap">
+<div class="section-head"><div><div class="kicker">04 / Non-AC design</div><h2>Air at the window seat</h2></div><p>Vayu and Tara use a bottom-opening sash and a transparent perforated guard. The 400 mm lift brings the opening down to the seated passenger. Guard retention, impact resistance and emergency release remain open design questions.</p></div>
+<div class="air split"><div>
+<img src="previews/2S.jpg" loading="lazy" alt="Vayu saloon with window-height openings, overhead ducts and a central aisle">
+<h3>Fresh air at a standstill</h3>
+<p>Four powered intakes feed filtered air to both seat banks and the aisle. Seven ceiling grilles collect return air for a separate exhaust duct and four extract fans. The concept depends on electrical power at stops.</p>
+<div class="actions"><a class="link" href="Window.html">Operate a window ↗</a><a class="link" href="Airflow.html">Trace air in 3D ↗</a><a class="link" href="Ventilation.html">Fan failures ↗</a></div>
+</div>
+<div class="thermal">
+<div class="kicker">15-hour heat study</div>
+<h3>45°C outside</h3><p>Closed windows, 480 L of water and four indirect evaporative units running at full flow. Change the load to see when the water runs out.</p>
+<label>People aboard <output id="peopleValue"></output><input type="range" id="people" min="48" max="260" value="200"></label>
+<label>Relative humidity <output id="humidityValue"></output><input type="range" id="humidity" min="10" max="90" value="60"></label>
+<div class="timeline"><div id="wet"></div></div><div id="hours"></div>
+<dl id="temps"></dl>
+<p class="note" id="risk"></p><a class="link" href="Summer.html">Full thermal model ↗</a>
+</div></div>
+</div></section>
+
+<section id="files" class="block wrap">
+<div class="section-head"><div><div class="kicker">05 / Manufacturer review</div><h2>Design package</h2></div><p>Start with the illustrated review brief. The GLB files contain presentation meshes. Use the DXF to compare furniture positions at full scale in millimetres.</p></div>
+<div class="resources">
+<div><a class="resource" href="Railform-Design-Brief.pdf">Design brief <small>PDF</small><i data-icon="down"></i></a>
+<a class="resource" href="Berth-sections.dxf" download>Berth sections <small>DXF</small><i data-icon="down"></i></a>
+<a class="resource" href="Conversion.md" download>Mechanisms <small>MD</small><i data-icon="down"></i></a>
+<a class="resource" href="Ventilation.md" download>Airflow budget <small>MD</small><i data-icon="down"></i></a>
+<a class="resource" href="Cooling.md" download>Heat balance <small>MD</small><i data-icon="down"></i></a>
+<a class="resource" href="README.md" download>Project notes and references <small>MD</small><i data-icon="down"></i></a>
+</div><div id="filesList"></div>
+</div>
+<div class="review"><h3>Questions for the design review</h3>
+<details open><summary>What should the first mock-up test?</summary><p>Build one 3A bay with its aisle and side pair. Check the 435 mm middle-berth clearance with bedding, head and knee travel, access to the upper berth, pin engagement, pinch points and effort during controlled lowering. Repeat with a range of passenger sizes.</p></details>
+<details><summary>Can the open-window concept progress?</summary><p>Test a complete guard and sash assembly for retention, reach-through, thrown objects, abrasion, drainage and emergency egress. Measure pressure drop with dust and rain. Confirm the approval route before choosing a transparent guard.</p></details>
+<details><summary>What is outside this study?</summary><p>The models leave traction, braking, structure, mass distribution, accessibility certification, fire performance, service spaces and evacuation analysis to further engineering. Both train formations illustrate space allocation. Neither defines a complete operating train.</p></details></div>
+</section>
+</main>
+<footer><div class="wrap row"><span>Railform &nbsp; / &nbsp; Independent concept study. No railway or manufacturer endorsement.</span><a href="#fleet">Back to fleet ↑</a></div></footer>
+<script>PAGE_SCRIPT</script>
+</body></html>

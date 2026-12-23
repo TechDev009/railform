@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railform | Seat conversion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f6;color:#122c42;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:#102537;color:#fff}header div,main{width:min(1180px,92vw);margin:auto}
+header div,.heading,.control,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header div{padding:18px 0}header strong{font-size:22px;letter-spacing:-.8px}a{color:#066959;font-weight:640;text-decoration:none}header a{color:#aff1db;font-size:14px}
+main{padding:24px 0}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.05em;line-height:1.12;margin:6px 0 13px}
+small,.meta{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.09em;color:#246963}
+p{color:#476070;max-width:77ch}button,select{border:0;background:#e6edf1;color:inherit;cursor:pointer;padding:10px 15px;border-radius:8px;font:600 15px -apple-system,sans-serif}
+button[aria-pressed=true],#walk{background:#11334a;color:white}
+#walk{display:inline-block;padding:12px 19px;border-radius:10px}
+.control{margin:24px 0 17px;padding:14px;background:white;border-radius:14px}
+nav{gap:5px}.row{flex:1;flex-wrap:nowrap;font-weight:600;font-size:14px}input{flex:1;min-width:50px;accent-color:#00816c;cursor:ew-resize}
+article{background:white;padding:24px;border-radius:17px;box-shadow:0 4px 15px #15394f05}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:17px}
+.diagram{background:#132e43;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.diagram .meta{color:#b5d1df}
+svg{display:block;width:100%;max-height:clamp(310px,45vh,560px)}
+.legend{display:flex;gap:19px;flex-wrap:wrap;font-size:13px;color:#dce8f0}
+.legend span:before{content:'';background:#72e4c6;display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.legend span:nth-child(2):before{background:#7296b1}.legend span:last-child:before{background:#ffd290;border-radius:50%}
+h2{font-size:25px;letter-spacing:-.7px;line-height:1.2;margin:9px 0 12px}
+dl{margin:16px 0 18px}dl div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #d2dee5;padding:9px 0;font-size:14px}dd{font-weight:650;margin:0;white-space:nowrap}
+aside{font-size:14px;color:#455569;padding:18px 0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}article{padding:16px}.row{flex-basis:100%}nav{flex:1}button,select{font-size:13px;padding:9px 10px}.legend{font-size:11px;gap:9px}main{padding:20px 0}}
+</style></head><body>
+<header><div><a href="index.html"><strong>Railform</strong></a><a href="Compare.html">Compare coaches ↗</a></div></header>
+<main><div class="heading"><div><small>Indian rail concepts &nbsp; / &nbsp; Product study</small><h1>How the seat becomes a bed</h1></div><a id="walk" href="Nila.html#sleep-seats">Open 3A in 3D ↗</a></div>
+<p>Drag the slider to inspect the same cushions throughout their travel. Select the side berth to see how the footwell opens.</p>
+<div class="control"><nav><button data-mode="3">3A &amp; SL</button><button data-mode="2">2A</button><button data-mode="1">1A</button><button data-mode="0">Side berth</button></nav>
+<div class="row"><button id="sit">Sit</button><input id="travel" type="range" value="41" min="0" max="100" aria-label="Conversion progress"><button id="sleep">Sleep</button></div></div>
+<div class="grid">
+<article class="diagram"><div class="meta" id="view"></div>
+<svg viewBox="-1240 -50 2480 1870" role="img" aria-label="Section through the facing seats, showing how the backrests and seat pans move">
+<defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" stroke="#29455A" fill="none" stroke-width="2"/></pattern></defs>
+<path d="M-1200 -30H1200V1750H-1200Z" fill="url(#grid)"/>
+<g id="parts" transform="translate(0 1740) scale(1000 -1000) translate(0 -1.303)"></g>
+</svg>
+<div class="legend"><span>Moving upholstery</span><span>Fixed structure</span><span>Pivot or roller</span></div></article>
+<article><small id="phase"></small><h2 id="name"></h2><p id="explain"></p><dl id="numbers"></dl><p id="limits"></p></article></div>
+<aside>Dimensions in millimetres. The diagram uses the 3D model’s motion equations and omits fittings for clarity. Move only with the bay empty. This concept requires hardware design, load and fatigue tests, guarded pinch points and full-scale passenger trials.</aside>
+</main><script>(()=>{var L=.978,g=.464,m=1.742,y=.511,S=.474,f=81*Math.PI/180;function P(t){return t?{pivot:.938,height:2.292,radius:.572,seat:1.702}:{pivot:.929,height:2.556,radius:.708,seat:1.755}}function T(t,n,e){let r=Math.max(0,Math.min(1,(t-n)/(e-n)));return r*r*(3-2*r)}function q(t,n){let{kind:e,t:r,x:o,y:l,z:u}=t;if(e==="head")return[o+r*.121*T(n,0,.28),l,u,0];if(e==="pin")return[o,l,u+r*.023*T(n,.86,1),0];if(e==="back")return[o,l,u,r*f*(1-T(n,0,.86))];let k=f*(1-T(n,.04,.92)),x=L-g*Math.cos(k);return e==="runner"?[o+r*(x+.484)/2,m,u,0]:[o+r*x,m,u,e==="pan"?0:r*k]}var s=t=>document.getElementById(t),p=3,w="#7296b1",j="#72e4c6",b="#c7d7e1",D="#ffd290",i=(t,n,e,r,o,l=.012)=>'<rect x="'+t+'" y="'+n+'" width="'+e+'" height="'+r+'" rx="'+l+'" fill="'+o+'"/>',z=(t,n)=>'<circle cx="'+t+'" cy="'+n+'" r=".022" fill="'+D+'" stroke="#102c3d" stroke-width=".008"/>',v=t=>Math.round(t*1e3)+" mm";function M(){let t=s("travel").valueAsNumber/100,n=p===3,e=p===0,r=P(n),o=n?.665:p===1?.773:.74,l=a=>q({kind:a,t:1,x:0,y:0,z:0},t),u=l(e?"side":"back")[3]*180/Math.PI,k=(a,c,h)=>'<g transform="translate('+a+" "+c+") rotate("+u+')">'+h+"</g>",x=n?2.912:2.814,d=i(1.08,1.303,.041,1.77,w);d+=i(e?.025:1.034-o,x-.116,e?1.049:o,.065,w)+i(e?0:1.034-o,x-.051,e?1.067:o,.103,b,.025);let A;if(e){let[a]=l("side"),[c]=l("runner");d+=i(.487,1.303,.532,.327,w)+i(.961,1.694,.034,.59,b),d+=i(c-S/2,m-.12,S,.035,b),d+=i(a-y,m-.084,y,.084,j,.023),d+=k(a,m,i(0,-.084,g,.084,j,.02)+z(g,0)+z(0,0)),A=[["Open gap between pans",v(2*(a-y))],["Pan travel per end",v(L-g*Math.cos(f)-a)],["Back length",v(g)],["Flat berth span","1,956 mm"]]}else{let{pivot:a,height:c,radius:h,seat:C}=r;d+=i(1.064-o,1.303,o-.06,C-1.385,w)+i(1.034-o,C-.08,o,.08,b,.026),d+=i(a,c-.03,1.066-a,.064,w),n&&(d+=i(.818+l("head")[0],2.389,.13,.204,b,.038)),d+='<path d="M '+(a-h)+" "+c+" A "+h+" "+h+" 0 0 1 "+(a-h*Math.cos(f))+" "+(c-h*Math.sin(f))+'" stroke="#c9dce6" fill="none" stroke-width=".005" stroke-dasharray=".017 .015"/>',d+=k(a,c,i(-h,-.029,h,.095,j,.017)+z(0,0)),A=[["Seat height above floor",v(C-1.303)],["Pivot above floor",v(c-1.303)],["Moving panel depth",v(h)],["Lower sleeping surface","1,860 \xD7 "+Math.round(o*1e3)+" mm"]]}s("parts").innerHTML=i(-1.14,1.295,2.28,.014,b)+d+'<g transform="scale(-1 1)">'+d+"</g>";let B=["Side berth","1A","2A","3A"][p];s("walk").href=["Nila","Kesar","Raat","Nila"][p]+".html#sleep-"+(e?"side":"bay")+"-"+s("travel").value,s("walk").textContent="Open "+(e?"side berth":B)+" in 3D \u2197",s("view").textContent=(e?"Longitudinal":B+"  /  Transverse")+" section  \xB7  100 mm grid",s("name").textContent=e?"Two seats share one bed":n?"The backrest is the middle bed":"The backrest parks overhead",s("phase").textContent=(t===0?"Seated":t===1?"Flat":Math.round(t*100)+"% travel")+"  /  "+u.toFixed(1)+"\xB0 from horizontal",s("explain").textContent=e?"The pans run towards each other on telescoping slides. Each back follows a vertical guide until all four cushions are level.":n?"The head pads retract. Each padded back swings up on a long hinge. Once level, pins slide into the panel at both ends. The lower cushion stays put.":"The padded backs rotate up and latch under the upper berths. The same seat cushion gives a full-length bed. A First AC coup\xE9 uses just one side and a fixed desk.",s("limits").textContent=e?"A 6 mm centre seam remains. The prototype needs a positive centre latch and a comfort test across the joints. Choose Side mechanism in the 3D viewer.":n?"The nominal gap above the middle mattress is about 435 mm before bedding. Headroom, restraint and access need a full-size trial.":"The lift panel reduces clear space over the lower bed to about 765 mm. Both ends need secure latches and controlled lowering.",s("numbers").innerHTML=A.map(([a,c])=>"<div><dt>"+a+"</dt><dd>"+c+"</dd></div>").join("");for(let a of document.querySelectorAll("[data-mode]"))a.setAttribute("aria-pressed",a.dataset.mode===String(p))}for(let t of document.querySelectorAll("[data-mode]"))t.onclick=()=>{p=parseInt(t.dataset.mode,10),M()};s("travel").oninput=M;s("sit").onclick=()=>{s("travel").value=0,M()};s("sleep").onclick=()=>{s("travel").value=100,M()};M();})();
+</script></body></html>

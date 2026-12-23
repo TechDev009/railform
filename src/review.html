@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Railform | Vehicle concept review</title>
+<style>
+@font-face{font-family:Manrope;src:url('../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2');font-weight:200 800}
+@font-face{font-family:Mono;src:url('../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')}
+@page{size:A4 landscape;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#132536;font:15px/1.46 Manrope,sans-serif;-webkit-print-color-adjust:exact}
+section{width:297mm;height:209.8mm;position:relative;break-after:page;padding:11mm 15mm 15mm}
+section:last-child{break-after:auto}
+header,footer,header b,.columns,.triple,.row{display:flex;justify-content:space-between;align-items:center;gap:28px}
+header,footer,.tag,figcaption,th{font:13px/1.4 Mono;text-transform:uppercase;letter-spacing:.055em;color:#475d6b}
+header{border-bottom:1px solid #cdd7dd;padding-bottom:14px;margin-bottom:22px}
+header b{font:800 23px Manrope;gap:6px;letter-spacing:-1px;text-transform:none;color:#122638}
+footer{position:absolute;bottom:9mm;left:15mm;right:15mm;border-top:1px solid #cdd7dd;padding-top:11px;font-size:12px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.05em;font-weight:780}
+h1{font-size:61px;margin:16px 0 22px}
+h2{font-size:44px;margin-bottom:16px}
+h3{font-size:22px;margin:18px 0 9px}
+p{color:#445965;margin-bottom:14px}
+.tag{color:#bc3c12}
+.cover{background:linear-gradient(115deg,white,#ebf0f2)}
+.cover article{width:46%;padding-top:56px}
+.cover article p{font-size:19px;max-width:390px}
+.cover img{position:absolute;right:1%;top:20%;width:62%}
+aside{border-left:4px solid #e34b17;background:#eef2f3;padding:13px 19px;margin-top:15px}
+.cover aside{position:absolute;bottom:26mm;left:15mm;right:15mm;background:white;font-size:17px}
+.columns,.triple{align-items:stretch}
+.columns>*,.triple>*{min-width:0;flex:1}
+table{border-collapse:collapse;width:100%;margin:13px 0 12px;text-align:left}
+td,th{padding:9px 10px;border-bottom:1px solid #d1dbe0}
+th{background:#192e3f;color:white}
+td:first-child{font-weight:750}
+figure img{display:block;width:100%;object-fit:cover;border-radius:5px;height:180px}
+figcaption{margin:8px 0 5px}
+.strip{height:139px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#f1f4f6}
+.strip img{width:77%}
+a{color:#0a5569;text-underline-offset:2px}
+.small{font-size:13.5px}
+.tight td{padding-block:7px}
+.tight{font-size:15px}
+.plan{display:grid;grid-template-columns:1.1fr 1fr;gap:38px}
+.plan img{width:100%;margin-top:5px}
+.check{margin-top:9px;border-top:1px solid #cdd7dd;padding:11px 0 4px}
+.check h3{margin:0 0 6px}
+.check p{margin:0;font-size:15px}
+</style></head><body>
+<section class="cover" data-name="Concept review">
+<article><div class="tag">Indian broad gauge / Concept 01</div><h1>Railform<br>Passenger series</h1><p>Seven vehicle concepts for daytime and overnight journeys, built around a shared LHB reference envelope.</p></article>
+<img src="../previews/Aero.webp" alt="Aero driving trailer">
+<aside><b>Decision requested</b><br>Assess the feasibility of one full-size three-tier bay and one guarded window prototype. Identify changes to the layout, interfaces and passenger clearances before detailed design.</aside>
+</section>
+<section data-name="Vehicle architecture">
+<h2>Two formations, seven vehicles</h2>
+<div class="strip"><img src="../previews/Nila-side.webp" alt="Nila elevation"></div>
+<table class="tight"><thead><tr><th>Vehicle</th><th>Class</th><th>Proposed capacity</th><th>Passenger layout</th></tr></thead><tbody id="fleet"></tbody></table>
+<div class="columns"><p><b>Day / 72 m</b> &nbsp; Aero, Neel and Vayu provide 193 seats.</p><p><b>Overnight / 120 m</b> &nbsp; Aero adds 44 seats to 200 berths.</p></div>
+<p class="small"><b>Reference geometry in mm</b> &nbsp; 24,000 coupling pitch · 23,540 body length · 3,240 width · 14,900 pivot spacing · 1,676 gauge · 1,303 floor above rail. Renderings are illustrative. Aero is a driving trailer. Both formations require a separate traction design.</p>
+</section>
+<section data-name="Sleeper mechanisms">
+<h2>One bay, two configurations</h2>
+<p>The same fixed bench and upper berth remain in place. The padded back rotates 81° to form a middle berth in Nila and Tara.</p>
+<div class="columns"><figure><img src="../previews/3A-Day.jpg" alt="Nila seating"><figcaption>3A / Seated with middle panel upright</figcaption></figure>
+<figure><img src="../previews/3A.jpg" alt="Nila berths"><figcaption>3A / Backrest raised to sleeping position</figcaption></figure></div>
+<table class="tight"><thead><tr><th>Class</th><th>Lower bench</th><th>Seat height</th><th>Hinge height</th><th>Panel depth</th><th>At night</th></tr></thead>
+<tbody><tr><td>1A</td><td>1,860 × 773</td><td>452</td><td>1,253</td><td>708</td><td>Parks under upper bed</td></tr>
+<tr><td>2A</td><td>1,860 × 740</td><td>452</td><td>1,253</td><td>708</td><td>Parks under upper bed</td></tr>
+<tr><td>3A / SL</td><td>1,860 × 665</td><td>399</td><td>989</td><td>572</td><td>Forms middle bed</td></tr></tbody></table>
+<p class="small">Nominal mm above passenger floor for heights. Side seats slide together on guides in 2A, 3A and SL. Check the proposed 6 mm centre seam, end stops and load transfer across the cushion joints.</p>
+<aside><b>First clearance check</b> &nbsp; The model leaves about 435 mm above the middle bed before bedding. Test entry and escape, the 121 mm head pad travel and both 23 mm locking pins. Revisit capacity if the trial fails.</aside>
+</section>
+<section data-name="Ventilation and thermal limits">
+<h2>Where evaporative cooling falls short</h2>
+<div class="columns"><div><h3>Air at passenger height</h3><p>The lower sash lifts 400 mm behind a clear perforated guard. At a standstill, four powered intakes supply the seats and aisle. Seven grilles lead to a separate exhaust path. Verify noise, pressure drop, rain and debris resistance.</p></div>
+<div><h3>15 hours at 45°C</h3><p>Assume 2.4 m³/s of outdoor air, closed windows, 65% dew-point effectiveness, 75 W sensible heat per person, 5 kW other heat and 480 L of water. Once the water runs out, only the fans continue.</p></div></div>
+<table><thead><tr><th>Load</th><th>RH</th><th>Supply</th><th>Cabin, wet</th><th>15 h demand</th><th>Wet time</th><th>Fan only</th></tr></thead><tbody id="heat"></tbody></table>
+<p class="small">* Overload sensitivity only. Wet refers to the indirect cooler operating with water. Values are steady estimates under constant conditions. They do not predict the thermal transition, local temperatures, heat exposure or performance with open windows.</p>
+<aside><b>Design limit</b> &nbsp; At 60% RH the 64-person sleeper exceeds 42°C even with water. Assess active cooling or operating restrictions before specifying hot-weather service.</aside>
+</section>
+<section data-name="Feasibility review">
+<h2>What to build and measure first</h2>
+<div class="plan">
+<div>
+<div class="check"><h3>01 / Full-size bay</h3><p>Include a partition, side pair, luggage, aisle and upper access. Measure headroom with bedding, reach, operating force, pinch gaps and time to clear the bay. Test restraint, fatigue and lock indication under representative loads.</p></div>
+<div class="check"><h3>02 / Window and air path</h3><p>Test the clear guard for impact, retention, reach-through and emergency egress. Measure airflow at seated height with dust-loaded filters and one fan pair unavailable. Establish power-loss procedures.</p></div>
+<div class="check"><h3>03 / Vehicle integration</h3><p>Reserve toilets, accessible routes, service equipment and emergency exits before freezing capacity. Check roof plant, water mass, axle loads and swept envelope. Review fire, crash, braking and traction requirements with the manufacturer.</p></div>
+</div>
+<div>
+<img src="../previews/Tara-cut.webp" alt="Tara cutaway">
+<p class="small"><b>Exchange files</b> &nbsp; GLB presentation meshes use metres, Y up and X along the vehicle. Berth-sections.dxf uses mm. SIT, SWING and SLEEP show simplified cushion envelopes. Neither format defines production tolerances or attachments.</p>
+<p class="small"><b>Reference documents</b><br><a href="https://swr.indianrailways.gov.in/swr-view/HQ/Head%20Quarter/1387865915900-C%26W%20HAND%20BOOK.pdf#page=94">South Western Railway, C&amp;W handbook §2.2</a><br><a href="https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_I_Introduction_Draft.pdf#page=19">RDSO, revised LHB manual, volume II, chapter I</a><br><a href="https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2210145&amp;lang=2&amp;reg=48">Ministry of Railways, Vande Bharat Sleeper trials</a></p>
+</div></div>
+<aside><b>Requested response</b> &nbsp; Identify the first packaging conflict, preferred hardware approach, applicable approval requirements and the test facilities needed for a prototype.</aside>
+</section>
+</body></html>

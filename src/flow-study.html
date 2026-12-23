@@ -1,0 +1,133 @@
+<dialog id="study" aria-labelledby="studyTitle">
+  <div class="studyhead">
+    <div><div class="eyebrow">VANDE VAYU &nbsp; / &nbsp; NON-AC &nbsp; / &nbsp; 85 SEATS</div>
+    <h2 id="studyTitle" tabindex="-1" autofocus>Air through the coach</h2></div>
+    <button id="heatLink">Summer cooling</button><button id="back3d">3D cutaway <span aria-hidden="true">↗</span></button>
+  </div>
+  <div class="studybody">
+    <div class="plate">
+      <div class="key"><span>Outdoor supply</span><span>Exhaust</span><span>Window breeze</span></div>
+      <svg id="slice" viewBox="0 0 760 450" role="img" aria-label="Section of Vayu with three seats on one side, the aisle, two seats on the other, lifting lower panes and separate air ducts">
+        <defs>
+          <pattern id="ports" width="4" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#098d73"/></pattern>
+          <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#c4d2d5"/></pattern>
+          <g id="rider">
+            <rect x="-35" y="204" width="70" height="120" rx="14" fill="#44726e"/>
+            <rect x="-30" y="178" width="60" height="39" rx="12" fill="#d89e62"/>
+            <rect x="-30" y="322" width="60" height="10" rx="4" fill="#183b47"/>
+            <path d="M-6 330h12v61h-12z" fill="#7f929d"/>
+            <path d="M-16 388v-65h32v65M-25 274v-44q0-21 25-21t25 21v44" fill="none" stroke="#243d4d" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="-21" y="204" width="42" height="123" rx="15" fill="#243d4d"/>
+            <circle cy="182" r="18" fill="#243d4d"/>
+          </g>
+          <g id="sidewall">
+            <path d="M96 124v57h10v-57M96 260v137h10V260" fill="#405d6b"/>
+            <path d="M96 180v80" stroke="url(#ports)" stroke-width="7"/>
+            <path d="M98 114v74" stroke="#8dbbc5" stroke-width="6"/>
+            <path class="diagramPane" d="M107 184v76" stroke="#407fa1" stroke-width="5"/>
+            <path d="M103 259h16" stroke="#c68a4f" stroke-width="6"/>
+            <g class="luggage"><rect x="103" y="127" width="80" height="9" rx="4" fill="#b4a693"/>
+            <rect x="118" y="92" width="50" height="34" rx="6" fill="#889eab"/>
+            <path d="M131 94v31m23-31v31" stroke="#546e79" stroke-width="4"/></g>
+          </g>
+          <marker id="blueEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#007caa"/></marker>
+          <marker id="orangeEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#d35a20"/></marker>
+          <marker id="greenEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#008661"/></marker>
+        </defs>
+        <rect width="760" height="450" fill="url(#paper)"/>
+        <path d="M101 395V119Q101 21 380 21T659 119V395Z" fill="#fff" fill-opacity=".76"/>
+        <path d="M101 126Q101 29 380 29T659 126" stroke="#405d6b" stroke-width="10" fill="none"/>
+        <path d="M108 87Q165 27 380 32T652 87" fill="#d7e3e5"/>
+        <path d="M112 87H648" stroke="#899da5" stroke-width="5"/>
+        <use href="#sidewall"/><use href="#sidewall" transform="translate(760 0) scale(-1 1)"/>
+        <path d="M96 393H664v13H96z" fill="#405d6b"/>
+        <rect x="191" y="55" width="90" height="35" rx="6" fill="#c7e8ef" stroke="#007caa" stroke-width="2"/>
+        <rect x="479" y="55" width="90" height="35" rx="6" fill="#c7e8ef" stroke="#007caa" stroke-width="2"/>
+        <rect x="318" y="45" width="124" height="45" rx="6" fill="#ffe1c9" stroke="#cf571e" stroke-width="2"/>
+        <g text-anchor="middle" font-family="Mono" font-size="14" font-weight="500">
+          <text x="236" y="78" fill="#006687">SUPPLY</text><text x="524" y="78" fill="#006687">SUPPLY</text>
+          <text x="380" y="73" fill="#a84314">EXTRACT</text>
+          <g id="seatLabels"><text x="232" y="432">3 SEATS</text><text x="397" y="432">AISLE</text><text x="550" y="432">2 SEATS</text></g>
+        </g>
+        <g id="chairSection">
+        <use href="#rider" x="153"/><use href="#rider" x="234"/><use href="#rider" x="315"/>
+        <use href="#rider" x="507"/><use href="#rider" x="588"/>
+        <g id="standing" fill="#657584">
+          <circle cx="402" cy="123" r="19"/>
+          <rect x="379" y="147" width="46" height="123" rx="17"/>
+          <path d="M367 233v-54q0-23 25-23h20q25 0 25 23v54m-50 150V259h30v124" stroke="#657584" stroke-width="16" stroke-linecap="round" fill="none"/>
+        </g>
+        </g>
+        <g id="bedSection" style="display:none">
+          <rect x="109" y="239" width="327" height="14" fill="#8a6046"/>
+          <rect x="110" y="224" width="325" height="16" rx="6" fill="#246b6b"/>
+          <circle cx="148" cy="205" r="17" fill="#273d51"/>
+          <path d="M171 224q24-33 73-29l174 15v14Z" fill="#273d51"/>
+          <g fill="#8a6046">
+            <path d="M109 145h327v16H109zM109 337h327v16H109zM557 145h95v16h-95zM557 337h95v16h-95z"/>
+          </g>
+          <g fill="#246b6b">
+            <rect x="110" y="129" width="325" height="16" rx="6"/><rect x="110" y="321" width="325" height="16" rx="6"/>
+            <rect x="556" y="129" width="95" height="16" rx="6"/><rect x="556" y="321" width="95" height="16" rx="6"/>
+          </g>
+          <path fill="#273d51" d="M171 129q24-33 73-29l174 15v14ZM171 321q24-33 73-29l174 15v14Z"/>
+          <circle cx="148" cy="110" r="17" fill="#273d51"/><circle cx="148" cy="302" r="17" fill="#273d51"/>
+          <g text-anchor="middle" font-family="Mono" font-size="14"><text x="265" y="432">MAIN BERTH</text><text x="494" y="432">AISLE</text><text x="608" y="432">SIDE</text></g>
+        </g>
+        <g fill="none" stroke-width="4.6" stroke-linecap="round" class="routes">
+          <g class="powered">
+            <g id="bedFlow" style="display:none">
+              <path stroke="#007caa" marker-end="url(#blueEnd)" d="M267 92Q378 98 451 133T421 244Q385 272 307 277"/>
+              <path stroke="#007caa" marker-end="url(#blueEnd)" d="M506 92Q504 164 557 234"/>
+              <path stroke="#d35a20" marker-end="url(#orangeEnd)" d="M512 299Q510 101 398 96"/>
+            </g>
+            <g id="seatFlow"><g stroke="#007caa" marker-end="url(#blueEnd)">
+              <path d="M221 94C221 141 182 131 163 155"/><path d="M238 94Q238 123 236 154"/>
+              <path d="M254 94C267 142 302 116 316 155"/><path d="M271 94Q282 124 357 158"/>
+              <path d="M495 94Q484 127 445 158"/><path d="M520 94Q517 130 510 154"/>
+              <path d="M542 94C549 135 582 127 591 155"/>
+            </g>
+            <g stroke="#d35a20" marker-end="url(#orangeEnd)">
+              <path d="M304 256C401 230 319 155 347 98"/><path d="M474 254Q455 227 463 193T431 98"/>
+            </g>
+          </g>
+          </g><g id="windPaths" stroke="#008661" marker-end="url(#greenEnd)">
+            <path d="M34 232Q90 232 143 232"/><path d="M617 232H720"/>
+          </g>
+        </g>
+        <g text-anchor="middle" font-size="14" fill="#176957" font-weight="800"><text x="50" y="172">Lower</text><text x="50" y="190">pane</text><text id="gapLabel" x="50" y="285"></text></g>
+      </svg>
+      <div id="flowCaption"></div>
+    </div>
+    <div class="conditions">
+      <div class="countline"><label for="people">Passengers</label><output id="headCount" for="people"></output></div>
+      <input id="people" type="range" min="85" max="260" step="5" value="220">
+      <div class="loads"><button>85</button><button>150</button><button>200</button><button>220</button><button>260</button></div>
+      <label for="plant">Fan operation</label>
+      <select id="plant"><option value="4">4 supply + 4 exhaust</option><option value="3">One paired set offline</option><option value="0">Power lost</option></select>
+      <div class="countline"><label for="gaps">All lower windows</label><output id="allGap" for="gaps"></output></div>
+      <input id="gaps" type="range" min="0" max="100" step="5" value="100">
+      <label class="windcheck"><input type="checkbox" id="wind" checked> Illustrate a crosswind</label>
+      <div id="balance" aria-live="polite">
+        <div>Outdoor air target <b id="required"></b></div>
+        <div>Modelled supply <b id="provided"></b></div>
+        <div>Per passenger <b id="perCapita"></b></div>
+        <div>Est. CO₂ rise <b id="delta"></b></div>
+        <div>Passenger heat <b id="heat"></b></div>
+        <div class="meter"><span></span></div>
+        <p id="warning"></p>
+      </div>
+    </div>
+  </div>
+  <div class="studyfoot">
+    <div><b>01 &nbsp; Filter and supply</b><p id="freshNote"></p></div>
+    <div><b>02 &nbsp; Reach every row</b><p id="seatNote"></p></div>
+    <div><b>03 &nbsp; Extract outside</b><p id="returnNote"></p></div>
+  </div>
+  <details id="basis"><summary>Assumptions, safety and verification</summary>
+    <p>85 seats. Higher loads test ventilation demand only. Standing space, axle load and evacuation need separate review. The arrows show intended routes. Crowds can obstruct jets and wind can reverse. This is a sizing calculation without CFD or measured air speeds.</p>
+    <p>Assume 10 L/s per person, up to 2,160 m³/h per working fan at installed pressure. Paired fans balance supply and exhaust. Window flow receives zero credit. Assume perfect mixing and 0.005 L/s of CO₂ per person at steady state. Activity, uneven mixing and blocked outlets can raise local CO₂. Passenger sensible heat assumes 75 W each, excluding solar and equipment heat. Outdoor ventilation cannot refrigerate or dehumidify the air.</p>
+    <p>Proposed controls use passenger counts, outside and zonal CO₂, temperature, humidity, filter pressure and measured airflow. A shortfall needs a crew alarm and a railway-approved contingency. Real use requires full-load testing, including heat, power loss and smoke control.</p>
+    <p>The fixed perforated guard would need impact, reach, pinch, retention, fire and emergency-egress tests and approval as an alternative to LHB bars. See the <a href="https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_VI_Furnishing_Draft.pdf#page=14" target="_blank" rel="noopener">LHB manual</a>, <a href="https://rdso.indianrailways.gov.in/uploads/1-ii-%20spec%20for%20EMU-MEMU-163.pdf#page=189" target="_blank" rel="noopener">RDSO suburban study</a> and <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2213.pdf#page=11" target="_blank" rel="noopener">NIST CO₂ examples</a>.</p>
+  </details>
+</dialog>

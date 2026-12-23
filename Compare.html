@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railform | Compare coaches</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f8;color:#112940;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+header{background:#102236;color:#fff}
+.top,main{width:min(1380px,92%);margin:auto}
+.top,.actions,.tabs,.heading,.names,.links{display:flex;align-items:center}
+.top,.heading,.names,.links{justify-content:space-between}
+.top{height:66px}
+.brand{font-size:23px;letter-spacing:-.95px;font-weight:720}
+.brand:before{content:"";display:inline-block;width:26px;height:13px;margin-right:10px;background:linear-gradient(#8ce2d4 0 25%,transparent 25% 37%,#8ce2d4 37% 62%,transparent 62% 74%,#8ce2d4 74%);transform:skew(-32deg)}
+.actions{gap:24px;font-size:14px;font-weight:550}
+.actions a:last-child{color:#a4f2df}
+.heading{margin:30px 0 23px;gap:16px}
+h1,h2{margin:0;font-weight:550}
+h1{font:650 clamp(30px,3.5vw,48px)/1.1 -apple-system,sans-serif;letter-spacing:-.04em}
+h2{font-size:21px;letter-spacing:-.7px}
+.eyebrow,.badge,.count{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{display:block;color:#187365;margin-bottom:8px}
+.tabs{background:#dfe8ee;border-radius:10px;padding:4px;gap:4px}
+button{font:600 14px -apple-system,BlinkMacSystemFont,sans-serif;border:0;padding:12px 18px;background:transparent;color:inherit;border-radius:7px;cursor:pointer}
+button[aria-pressed=true]{background:#132c41;color:white}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+article{background:#ffffff;border-radius:14px;border:1px solid #102b2e20;overflow:hidden}
+.photo{position:relative;display:block;overflow:hidden;background:#e5e3dc}
+img{display:block;width:100%;aspect-ratio:2.22;object-fit:cover;object-position:50% 51%;transition:transform .5s ease}
+.photo:hover img{transform:scale(1.03)}
+.badge{position:absolute;top:16px;left:16px;background:#f8fbff;color:#183638;border-radius:6px;padding:6px 11px;font-size:15px}
+.count{color:#316577;letter-spacing:.03em}
+article>div{padding:15px 20px}
+p{margin:4px 0 12px;color:#526264;font-size:14px}
+.links{padding-top:12px;border-top:1px solid #1432301e;font-weight:650;color:#126661}
+.links a:last-child{font-weight:500;color:#596362;font-size:13px}
+a:hover{text-decoration:underline}
+section{margin:44px 0 35px}
+section h2{margin-bottom:16px;font:650 34px -apple-system,sans-serif;letter-spacing:-1px}
+footer{font-size:13px;line-height:1.6;border-top:1px solid #d7d5cc;padding:18px 0 36px;color:#526264}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.heading{flex-wrap:wrap}.top{height:60px}.brand{font-size:20px}.actions{font-size:12px;gap:14px}.count{font-size:11px}.names{gap:6px}h2{font-size:18px}article>div{padding:12px 15px}.badge{top:10px;left:10px}img{aspect-ratio:1.7}.heading{margin:23px 0 16px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="index.html">Railform</a><div class="actions"><a href="#chairs">Chair cars</a><a href="Summer.html">15-hour heat study ↗</a></div></div></header>
+<main>
+<div class="heading"><div><span class="eyebrow">Indian Rail Concepts &nbsp; / &nbsp; Overnight</span><h1>One coach, two configurations</h1></div>
+<div class="tabs" aria-label="Configuration"><button id="berth" aria-pressed="true">Sleep</button><button id="chair" aria-pressed="false">Sit</button></div></div>
+<p style="margin-bottom:22px">Open a coach and drag the slider between <b>Sit</b> and <b>Sleep</b>. &nbsp; <a href="Conversion.html" style="font-weight:700;color:#106457">Explore the moving parts and clearances ↗</a></p>
+<div id="coaches" class="grid"></div>
+<section id="chairs"><span class="eyebrow">Day service</span><h2>Chair cars</h2><div class="grid"></div></section>
+<footer>Concept dimensions and capacities. The sleeper set combines 200 berths across four coaches. The heat study separately explores 200 people in a single crowded coach. No capacity or thermal safety approval is implied.</footer>
+</main>
+<script>
+const classes=[
+ ['1A','Kesar','First AC',24,'Four two-person coupés with desks and four private four-person cabins.','The sofa back lifts under the upper bunk. The desk stays in place.'],
+ ['2A','Raat','AC two-tier',48,'Four main beds and two side beds per bay, with gathered privacy curtains.','Two two-person sofas share a ledge. The side pans roll apart to open a footwell.'],
+ ['3A','Nila','AC three-tier',64,'Two stacks of three main beds, plus a lower and upper side berth.','Each middle mattress swings down to support three seated passengers.'],
+ ['SL','Tara','Non-AC Sleeper',64,'Three-tier bays with side beds, openable lower panes and separate roof ventilation.','Six seats on two benches, a sliding side pair and sixteen lift windows.']
+]
+const chairs=[
+ ['CC','Neel','AC chair car',64,'Sealed 2+2 coach with pale head supports, satin trim and recessed tray panels.'],
+ ['2S','Vayu','Non-AC sitting',85,'3+2 seating with shared trim, bottom-opening windows and a ventilation study.']
+]
+function card([code,name,title,count,night,day],seats){
+  const variant=seats&&day?'-Day':''
+  const target=(code==='2S'?'Walkthrough':name)+'.html'+(variant?'#sleep-seats':'')
+  const download=document.body.hasAttribute('data-review')?'<a href="index.html#files">Export options ↗</a>':'<a href="models/Vande-'+name+variant+'.glb" download>'+(day?'Animated GLB':'Download GLB')+' ↓</a>'
+  return '<article><a class="photo" href="'+target+'"><img alt="'+title+' interior" src="previews/'+code+variant+'.jpg"><span class="badge">'+code+'</span></a><div><div class="names"><h2>'+title+'</h2><span class="count">'+count+(seats?' seats':' berths')+'</span></div><p>'+(seats&&day?day:night)+'</p><div class="links"><a href="'+target+'">Walk inside '+name+' ↗</a>'+download+'</div></div></article>'
+}
+function show(seats){
+  document.getElementById('coaches').innerHTML=classes.map(data=>card(data,seats)).join('')
+  document.getElementById('berth').setAttribute('aria-pressed',!seats)
+  document.getElementById('chair').setAttribute('aria-pressed',seats)
+}
+document.getElementById('berth').onclick=()=>show(false)
+document.getElementById('chair').onclick=()=>show(true)
+show(false)
+document.querySelector('#chairs .grid').innerHTML=chairs.map(data=>card(data,true)).join('')
+</script>
+</body></html>

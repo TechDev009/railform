@@ -1,0 +1,11 @@
+node_modules/
+.fcg/
+.DS_Store
+Railform*.zip
+models/Railform-trio.glb
+models/Sleeper-formation.glb
+models/Sleeper-trio.glb
+previews/Sleeper-trio.png
+previews/Gangway.png
+site/
+models/Sleeper-trio.glb
