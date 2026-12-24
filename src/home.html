@@ -72,19 +72,25 @@
 </section>
 
 <section id="climate" class="dark block"><div class="wrap">
-<div class="section-head"><div><div class="kicker">04 / Non-AC design</div><h2>Air at the window seat</h2></div><p>Vayu and Tara use a bottom-opening sash and a transparent perforated guard. The 400 mm lift brings the opening down to the seated passenger. Guard retention, impact resistance and emergency release remain open design questions.</p></div>
+<div class="section-head"><div><div class="kicker">04 / Non-AC design</div><h2>A vent for every passenger</h2></div><p>Both non-AC coaches use 12 ceiling fans inspired by Japan’s Linedelier. Each fan draws in cabin air through a flush grille and sends it back through angled vanes. A separate roof system brings in outdoor air.</p></div>
+<div class="airViews">
+<a href="Walkthrough.html#fans"><img src="previews/Ceiling-fans.jpg" loading="lazy" alt="Two rows of recessed fans beside the centre extract duct"><span>01 / Ceiling</span><h3>Cross-flow fans ↗</h3><p>Six cartridges on each side sit between the supply and exhaust ducts. The rotors stay behind the ceiling liner.</p></a>
+<a href="Walkthrough.html#vents"><img src="previews/Vayu-vents.jpg" loading="lazy" alt="Two circular vents set into the underside of the luggage rack"><span>02 / Vayu</span><h3>85 seat vents ↗</h3><p>Five directional nozzles per row sit beneath the luggage racks. Each passenger can aim a separate stream of air.</p></a>
+<a href="Tara.html#sleep-vents"><img src="previews/Tara-vents.jpg" loading="lazy" alt="Tara bay with recessed daytime vents and outlets at the ends of the berths"><span>03 / Tara</span><h3>64 seats, 64 berths ↗</h3><p>Seat outlets stay under the fixed bunks. Separate outlets reach each sleeping tier and both side berths. All 128 stay clear of the folding panels by design.</p></a>
+</div>
 <div class="air split"><div>
-<img src="previews/2S.jpg" loading="lazy" alt="Vayu saloon with window-height openings, overhead ducts and a central aisle">
+<img src="previews/2S.jpg" loading="lazy" alt="Vayu saloon with lower window openings and overhead air distribution">
 <h3>Fresh air at a standstill</h3>
-<p>Four powered intakes feed filtered air to both seat banks and the aisle. Seven ceiling grilles collect return air for a separate exhaust duct and four extract fans. The concept depends on electrical power at stops.</p>
-<div class="actions"><a class="link" href="Window.html">Operate a window ↗</a><a class="link" href="Airflow.html">Trace air in 3D ↗</a><a class="link" href="Ventilation.html">Fan failures ↗</a></div>
+<p>Four powered intakes feed filtered air to the personal vents and 18 shared outlets. Seven grilles lead to four exhaust fans. The fans need power at stops. Lower windows lift 400 mm behind clear guards that still need impact, retention and escape tests.</p>
+<div class="actions"><a class="link" href="Window.html">Operate a window ↗</a><a class="link" href="Airflow.html">Trace air in 3D ↗</a><a class="link" href="Ventilation.html">Test a fan failure ↗</a><a class="link" href="Tara.html#sleep-fans">Tara ceiling ↗</a></div>
 </div>
 <div class="thermal">
 <div class="kicker">15-hour heat study</div>
-<h3>45°C outside</h3><p>Closed windows, 480 L of water and four indirect evaporative units running at full flow. Change the load to see when the water runs out.</p>
+<h3>45°C outside</h3><p>With windows closed and all four intake fans at full speed, the coach takes in 8,640 m³/h. The ceiling fans circulate this same air.</p>
+<div class="heatLoads"><button data-load="85">Vayu · 85</button><button data-load="64">Tara · 64</button><button data-load="200">Stress test · 200</button></div>
 <label>People aboard <output id="peopleValue"></output><input type="range" id="people" min="48" max="260" value="200"></label>
 <label>Relative humidity <output id="humidityValue"></output><input type="range" id="humidity" min="10" max="90" value="60"></label>
-<div class="timeline"><div id="wet"></div></div><div id="hours"></div>
+<div class="loadBar"><div id="peopleShare"></div></div><div id="heatSplit"></div>
 <dl id="temps"></dl>
 <p class="note" id="risk"></p><a class="link" href="Summer.html">Full thermal model ↗</a>
 </div></div>

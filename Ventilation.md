@@ -1,8 +1,16 @@
-# Vande Vayu | Air at the window and in the aisle
+# Vayu and Tara | Fresh air and local circulation
 
-Open **Ventilation.html** for the animated section. Change the passenger count, fan availability, window opening and wind. Select **3D cutaway** to follow the ducts. The cutaway hides the roof skin, cooler covers, filter cartridges, ceiling liner and near wall. Select **Walk inside** and **Window seat** to try an individual pane. **Window.html** starts there directly.
+Open **Ventilation.html** for the animated section. Change the passenger count, fan availability, window opening and wind. Select **3D cutaway** to follow the ducts. The cutaway hides the roof skin, fan covers, filter cartridges, ceiling liner and near wall. Select **Walk inside** and **Window seat** to try an individual pane. **Window.html** starts there directly.
 
 For the non-AC sleeper open **Tara.html** and choose **Airflow**. Its eight three-tier bays have 64 berths in total, including upper and lower side berths, and 16 lift windows. Test air distribution at every tier with occupied berths and luggage. At the assumed demand rate, 64 people call for 2,304 m³/h. The [summer study](Cooling.md) instead uses the maximum fan flow to assess heat removal. The day coach figures below refer to Vayu.
+
+## Recessed fans and individual outlets
+
+Both coaches have six cross-flow cartridges on each side of the ceiling. A horizontal rotor draws cabin air through narrow slots and returns it through adjacent angled vanes. This layout takes inspiration from [Mitsubishi Electric’s Linedelier, 1967](https://www.giho.mitsubishielectric.co.jp/giho/pdf/1967/6702.pdf#page=81). The dimensions and quantities are proposed for Railform. Each module sits between the longitudinal ducts. Recirculation has zero credit in the fresh-air budget.
+
+- **Vayu** has 17 rows of five nozzles. Each row has a two-place and a three-place branch beneath the luggage racks. The aim is individual direction and flow control.
+- **Tara** has eight bays. Each has six transverse and two side seat outlets beneath the fixed upper bunks, plus six transverse and two side berth outlets on fixed end rails. Both sets stay in place throughout conversion. A proposed selector would prioritise the occupied set and maintain background ventilation through the shared diffusers. Control valves and position sensing remain to be designed.
+- **Prototype tests** should cover the full travel of every mechanism, bedding, finger protection, contact with heads, service access and cleaning. The fixed bunk requires a structural check before integrating the recessed branch. The 3D model represents duct envelopes and nozzle positions. It does not simulate pressure, moving rotors or adjustable valves.
 
 ## What a seated passenger would experience
 
@@ -21,8 +29,8 @@ The insert is a surface mesh. Thickness, reinforcement, fasteners, optical quali
 ## How outdoor air reaches a crowded coach
 
 1. **Bring air in.** Two weather hoods near each end feed four filtered, variable-speed supply fans. Side louvres, roof throats and filter packs are shown. Rain separation, drainage and service access need prototype testing.
-2. **Feed both sides.** End headers connect to two continuous longitudinal supply ducts. Eighteen outlets, nine per side, split the jet between the seat rows and the aisle. Standing passengers can shield people beside them. Aisle jets reduce dependence on air crossing a full row of seats.
-3. **Remove warm, exhaled air.** Seven central grilles feed a separate exhaust trunk. Four extraction fans discharge near the middle of the roof. No intentional recirculation is proposed. Nearest inlet and exhaust centres are 4.45 m apart. Wind-tunnel and on-track tests must check for exhaust re-entry.
+2. **Feed both sides.** End headers connect to two continuous longitudinal supply ducts. Branches supply personal outlets and 18 shared diffusers, nine per side. Standing passengers can shield people beside them. Aisle jets reduce dependence on air crossing a full row of seats.
+3. **Remove warm, exhaled air.** Seven central grilles feed a separate exhaust trunk. Four extraction fans discharge near the middle of the roof. The exhaust duct remains separate from the cabin circulators. Nearest inlet and exhaust centres are 4.45 m apart. Wind-tunnel and on-track tests must check for exhaust re-entry.
 4. **Adjust to demand.** The proposed controller would use boarding counts corrected against vehicle load, plus CO₂, temperature and humidity measured at both ends and mid-coach. Compare with outdoor CO₂. Monitor actual branch flow, fan speed and filter pressure drop. Raise the flow request if local conditions deteriorate. Log faults and alert the crew if measured supply or extraction falls short. The viewer substitutes manual inputs for these sensors.
 
 The [RDSO suburban EMU/MEMU specification, Annexure XVII](https://rdso.indianrailways.gov.in/uploads/1-ii-%20spec%20for%20EMU-MEMU-163.pdf#page=189) provides a precedent for checking high-density outdoor air demand independently of natural ventilation. Its suburban vehicle, loads and ventilation figures differ from this chair car. The following assumptions belong to the Vayu study.
@@ -44,7 +52,7 @@ Assume 10 L/s of outdoor air per person. Multiply the headcount by 36 to obtain 
 | 220 | 3 | 7,920 | 6,480 | 8.2 | 1,440 |
 | 220 | 0 | 7,920 | 0 | 0 | 7,920 |
 
-At 220 people the supply target is 2.2 m³/s. With an even split, each supply and extraction fan handles 1,980 m³/h. Each of the 18 outlets averages 122 L/s and each of the seven extract grilles 314 L/s. The upper estimate for each supply branch is 0.55 m³/s through 0.408 × 0.249 m, about 5.4 m/s before downstream take-offs. This duct velocity does not predict airspeed on a passenger's skin. Outlet balancing and throw measurements are essential.
+At 220 people the supply target is 2.2 m³/s. With an even split, each supply and extraction fan handles 1,980 m³/h. For an illustrative allocation of 2 L/s to each of 85 Vayu nozzles, the 18 shared diffusers would average (2,200 - 170) / 18 = 113 L/s each. Each of the seven extract grilles averages 314 L/s. The viewer does not assume a measured split. The upper estimate for each supply branch is 0.55 m³/s through 0.408 × 0.249 m, about 5.4 m/s before downstream take-offs. This duct velocity does not predict airspeed on a passenger's skin. Outlet balancing and throw measurements are essential.
 
 As a sensitivity check, if each path needs 400 Pa and overall fan efficiency is 60%, the two air paths together would draw about 2 × 2.2 × 400 / 0.60 = 2.93 kW at 220 people. Actual pressures and auxiliary loads are unknown. Size against loaded filters, grilles, dampers, bends, rain separators and exterior pressure changes. Check noise, roof loads, electrical supply, clearance and vibration.
 

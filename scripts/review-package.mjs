@@ -8,6 +8,7 @@ const folder=join(work,'Railform')
 const include=name=>cp(name,join(folder,name),{recursive:true})
 try{
   for(const name of ['Railform-Design-Brief.pdf','Conversion.md','Ventilation.md','Cooling.md','Berth-sections.dxf','licenses','Conversion.html','Showroom.html'])await include(name)
+  for(const photo of ['Vayu-vents','Tara-vents','Ceiling-fans'])await include('previews/'+photo+'.jpg')
   for(const v of vehicles){
     for(const view of ['','-cut','-side'])await include('previews/'+v.name+view+'.webp')
     if(v.code!=='DTC')await include('previews/'+v.code+'.jpg')

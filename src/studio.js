@@ -141,8 +141,8 @@ export function studio(canvas,passenger){
     renderer.shadowMap.needsUpdate=true
     for(const part of (full?obj.children.flatMap(car=>car.children):obj.children)){
       const sliding=part.name.startsWith('Lift pane ')&&parseInt(part.name.slice(10),10)>=bays
-      const removeWall=sliding||['Near side','Roof','11 Roof equipment','Near graphics','Cab canopy','Near glazing','Ceiling diffusers','Fan covers','Cooler skins','Inlet filter cartridges'].includes(part.name)
-      const removePlant=['Indirect heat exchangers','Working air extractors','Supply fans','Extraction fans','Supply trunk','Exhaust trunk'].includes(part.name)
+      const removeWall=sliding||['Near side','Roof','11 Roof equipment','Near graphics','Cab canopy','Near glazing','Ceiling diffusers','Fan covers','Inlet filter cartridges'].includes(part.name)
+      const removePlant=['Recessed cross-flow fans','Supply fans','Extraction fans','Supply trunk','Exhaust trunk'].includes(part.name)
       part.visible=!(cut&&(removeWall||(!arrows.visible&&removePlant)))
     }
     arrange(obj)

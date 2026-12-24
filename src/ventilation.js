@@ -1,4 +1,4 @@
-import {cooler,serviceTanks} from './cooling-hardware.js'
+import {circulation,personalAir,airJets} from './personal-air.js'
 import {bays,bayCentre} from './service.js'
 import {scenario} from './air-budget.js'
 import {pairedOpening,sill} from './windows.js'
@@ -46,7 +46,6 @@ function machine(g,x,supply){
   for(const t of sides){
     box(mat,x+t*.298,3.877,0,.02,.314,.611)
     box(mat,x,3.877,t*.298,.576,.314,.02)
-    if(supply)continue
     box(iron,x+t*.413,4.06,0,.029,.058,.839)
     for(const a of sides)box(steel,x+a*.397,4.138,t*.406,.031,.196,.024)
     for(let j=0;j<4;j++){
@@ -56,12 +55,9 @@ function machine(g,x,supply){
     box(slate,x+t*.365,4.047,0,.154,.026,.887)
     box(slate,x,4.047,t*.365,.576,.026,.154)
   }
-  if(supply)cooler(g,x)
-  else{
   section('Fan covers')
   box(mat,x,4.233,0,.965,.038,.97,.016)
   box(pearl,x,4.257,0,.979,.043,.978,.019)
-  }
   section(supply?'Supply fans':'Extraction fans')
   rod(iron,[x,3.766,0],[x,3.924,0],.085,28)
   rod(steel,[x,3.923,0],[x,3.942,0],.064,24)
@@ -92,7 +88,7 @@ function cover(g,mat,a,b,w,holes){
 }
 export function airPlant(g){
   const {section,box}=g
-  serviceTanks(g)
+  personalAir(g)
   for(const x of ports)machine(g,x,intakes.includes(Math.abs(x)))
   section('Supply trunk')
   for(const t of sides){
@@ -117,8 +113,10 @@ export function airPlant(g){
   }
   for(const s of sides){
     deck(-8.85,8.85,s*1.234,.688)
-    deck(-8.85,8.85,s*.423,.6)
+    deck(-8.85,8.85,s*.2405,.235)
+    deck(-8.85,8.85,s*.6475,.151)
   }
+  circulation(g,deck)
   function row(n,pitch,len,z,w,extract){
     let last=-8.85
     for(let j=0;j<n;j++){
@@ -169,6 +167,7 @@ export function airDiagram(){
     for(const x of [1.926,3.852,5.778])arrow(0xf47d36,[x*t,2.727,0],[x*t,3.364,0],.042)
     arrow(0xffd6a2,[5.33*t,3.75,0],[3.61*t,3.75,0],.044)
   }
+  airJets(arrow)
   const driven=group.children.slice()
   const pairs=[]
   for(let i=0;i<bays;i++){

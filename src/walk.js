@@ -212,6 +212,19 @@ export function passenger(canvas,renderer,env){
     renderer.setPixelRatio(Math.min(1.5,Math.max(1,devicePixelRatio)))
     renderer.toneMappingExposure=1.01
     jump(i);resize()
+  if(i===lastCar&&/^#(sleep-)?(fans|vents)$/.test(location.hash)){
+    if(location.hash.endsWith('fans')){
+      sit(false)
+      x=offset(i)+4.46
+      pitch=.47
+    }else if(sleeper){
+      yaw=.33;pitch=.21
+    }else{
+      sit(true)
+      z=-.30;yaw=.28;pitch=.88
+    }
+    refresh()
+  }
   }
   function leave(){
     active=false;keys.clear();down=null;drag=null

@@ -13,7 +13,7 @@ For offline use, open [index.html](index.html) after extracting the project. Cho
 - **[Conversion.html](Conversion.html)** opens a dimensioned moving section. Select a berth type and drag the slider. **Open in 3D** carries the chosen position into the walkthrough. See [Conversion.md](Conversion.md) for assumptions, unresolved hardware and tests.
 - **[Sleepers.html](Sleepers.html)** starts in the First AC coupé. Try **Cabin** for the four-person room and close the sliding doors. Use the coach selector to move to 2A, 3A or SL.
 - **[Studio.html](Studio.html)** opens the interactive train studio at the driving trailer. **[index.html](index.html)** is the project overview. **[Neel.html](Neel.html)** and **[Walkthrough.html](Walkthrough.html)** open the AC and non-AC sitters. **Sleepers** and **Chair cars** switch between the five-car overnight and three-car daytime sets.
-- **[Summer.html](Summer.html)** starts with 15 hours at 45 °C, 60% relative humidity and a hypothetical 200-person load. Compare 64 sleepers and 85 seated travellers. The [cooling notes](Cooling.md) explain why even continuous water supply fails in the humid case. The headcount slider tests heat and fresh-air loads only.
+- **[Summer.html](Summer.html)** starts with 15 hours at 45 °C, 60% relative humidity and a hypothetical 200-person load. Compare 64 sleepers and 85 seated travellers. The [heat balance](Cooling.md) distinguishes outdoor air exchange from cabin circulation. The headcount slider tests heat and fresh-air loads only.
 
 Drag to orbit, scroll to zoom and right-drag to pan. **Cutaway** removes the near wall and roof. Choose **Camera > Top** in cutaway for a plan. **Export GLB** saves the selected vehicle or formation with its complete shell, active furnishings, door finish and window positions. Track, scenery and studio lights stay in the viewer.
 
@@ -24,7 +24,7 @@ Drag to orbit, scroll to zoom and right-drag to pan. **Cutaway** removes the nea
 | First AC · 1A | [Kesar](Kesar.html) | 24 | Four two-person coupés with desks and tea settings, alternating with four private four-berth cabins. Sliding partitions, diffused work lights and marine upholstery. |
 | AC two-tier · 2A | [Raat](Raat.html) | 48 | Eight bays of four transverse and two side berths. Indigo seating, wide head supports, gathered curtains and individual lamps. |
 | AC three-tier · 3A | [Nila](Nila.html) | 64 | Eight bays of six transverse and two side berths. Mineral blue textiles with ice blue details. Three facing pairs of main seats by day. |
-| Non-AC Sleeper · SL | [Tara](Tara.html) | 64 | The same three-tier arrangement in jade and sea mist. Sixteen windows lift from the bottom behind clear perforated guards. Ducted supply and extraction keep the ceiling free of hanging fans. |
+| Non-AC Sleeper · SL | [Tara](Tara.html) | 64 | The same three-tier arrangement in jade and sea mist. Sixteen windows lift from the bottom behind clear perforated guards. Twelve recessed fans circulate cabin air. Each seat and each berth has a dedicated vent. |
 
 Use **Sit** and **Sleep** for a full conversion. Drag the slider to examine the hinge sweep and the lock pins at the end of travel. Choose **Side mechanism** in 2A, 3A or Sleeper to see the opposite seat pans close the gap. Reduced-motion settings jump to the end of the stroke and keep manual scrubbing available. The control moves matching bays together for inspection. A physical installation would be operated bay by bay with passengers clear.
 
@@ -39,6 +39,8 @@ The class layouts draw on [Indian Railways’ LHB manual](https://rdso.indianrai
 Each car uses eight bays at 2,212.5 mm pitch in the shared 23.54 m body. The 1,860 mm transverse mattresses are 773 mm wide in 1A, 740 mm in 2A and 665 mm in 3A and SL. The upper side mattress is 1,982 × 515 mm. The sliding side bed spans 1,956 × 510 mm including seams. The lower bench surfaces sit 452 mm above the floor in two-tier bays and 399 mm in three-tier bays. Tight headroom, side beds, aisle pinch points, steps, guards and access require full-scale trials against [LHB furnishing and clearance guidance](https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter%20IX.pdf#page=7).
 
 ## Opening windows and airflow
+
+Inspect the [recessed ceiling fans](Walkthrough.html#fans), [Vayu seat vents](Walkthrough.html#vents) and [Tara seat and berth vents](Tara.html#sleep-vents). The concept takes inspiration from [Mitsubishi Electric’s Linedelier](https://www.giho.mitsubishielectric.co.jp/giho/pdf/1967/6702.pdf#page=81). The personal outlets share the outdoor air supply. The 12 cross-flow fans circulate air locally in each coach. Run `node test-outlets.mjs` to check the three non-AC GLBs for distinct nozzle positions, fan counts and file validity.
 
 Open **Ventilation.html** to compare 85 to 260 passengers, fan failures, still air and crosswind. Counts above 85 are hypothetical stress tests. Choose **3D cutaway** or open **Airflow.html** for the Vayu ventilation hardware. In the walkthrough choose **Window seat**, then adjust **My window** with the slider. Select **All windows** to operate the whole coach. **Airflow** exposes the supply and exhaust paths. See [Ventilation.md](Ventilation.md) for the operating cases, sizing assumptions, references and limitations.
 
@@ -56,7 +58,7 @@ The standard doors match the pearl body and have coloured surrounds. Switch on *
 | --- | --- | --- |
 | Vande-Aero.glb | Driving trailer, 44 passenger seats and 2 crew positions | Swept cab with wraparound glazing, twin wipers, paired lamp clusters and a separate driving desk. |
 | Vande-Neel.glb | AC day coach, 16 rows of 2+2 | Wider paired seats, overhead storage, sealed glazing and two roof cooling units. Blue door surrounds and a CC sign mark the coach. |
-| Vande-Vayu.glb | Non-AC day coach, 17 rows of 3+2 | Lower panes that lift 400 mm, clear perforated lower guards, four indirect evaporative modules, four filtered supply fans, four extract fans and separate ducts. Deep jade twill, sage headrests and satin trim. Teal door surrounds and a 2S sign mark the coach. |
+| Vande-Vayu.glb | Non-AC day coach, 17 rows of 3+2 | Lower panes that lift 400 mm, clear perforated lower guards, 12 recessed cross-flow fans, 85 seat nozzles, four filtered supply fans, four extract fans and separate ducts. Deep jade twill, sage headrests and satin trim. Teal door surrounds and a 2S sign mark the coach. |
 | Vande-Kesar.glb, Vande-Raat.glb, Vande-Nila.glb, Vande-Tara.glb | 1A, 2A, 3A and SL respectively | Both the normal and -Day.glb files contain the complete Seat to berth animation. Their initial poses differ. |
 | Sleeper-formation.glb | 44 seats and 200 berths across five vehicles | Driving trailer followed by 1A, 2A, 3A and SL with the complete conversion animation. |
 | Railform-trio.glb | 193 seats across three vehicles | Driving trailer, AC and non-AC chair cars at 24 m intervals. |

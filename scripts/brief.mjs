@@ -4,10 +4,12 @@ import {journey} from '../src/thermal.js'
 
 const layouts=['Two crew positions and 11 rows of paired seats','16 rows of 2+2 seats','17 rows of 3+2 seats and lift windows','Four two-berth coupés and four four-berth cabins','Eight bays of four main and two side berths','Eight bays of six main and two side berths','Three tiers and 16 opening windows']
 const fleet=vehicles.map((v,i)=>[v.name+' / '+v.code,v.role,v.count+(v.night?' berths':' seats'),layouts[i]])
-const heat=[[20,85],[60,64],[60,85],[20,200],[60,200]].map(([rh,people])=>{
-  const r=journey({outside:45,people,rh,active:true,solar:true,sets:4})
+const heat=[64,85,200].map(people=>{
+  const input={outside:45,people,rh:60,solar:true}
+  const r=journey({...input,sets:4})
+  const fault=journey({...input,sets:3})
   const temp=v=>v.toFixed(1)+'°C'
-  return [people+(people===200?'*':' people'),rh+'%',temp(r.supply),temp(r.inside),Math.round(r.demand).toLocaleString('en-US')+' L',r.runtime.toFixed(1)+' h',temp(r.after)]
+  return [people===200?'200 / stress':people===64?'64 / Tara':'85 / Vayu',r.load.toFixed(1)+' kW',Math.round(r.heatEnergy)+' kWh',temp(r.inside),temp(fault.inside)]
 })
 const browser=await chromium.launch()
 try{

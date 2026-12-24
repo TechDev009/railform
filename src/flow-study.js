@@ -43,7 +43,8 @@ export function setupStudy(redraw){
     $('#balance').classList.toggle('shortfall',deficit>0)
     $('.meter span').style.width=100*flow/target+'%'
     write('freshNote',sets?sets+' filtered roof fans at '+rate(each)+' each feed ducts along both seat banks.':'No powered supply. Wind through an open window can stop or reverse.')
-    write('seatNote',sets?'18 split outlets serve both sides and aisle, averaging '+Math.round(flow/3.6/18)+' L/s each. Crowds can block these jets.':'With the fans off, air may stagnate around seated and standing passengers.')
+    const vents=sleeper?'64 seat and 64 berth vents':'85 seat vents'
+    write('seatNote',sets?'The '+vents+' share supply with 18 ceiling outlets. Twelve recessed fans recirculate cabin air.':'With power lost, the personal vents and recessed fans stop.')
     write('returnNote',sets?'7 aisle grilles lead to '+sets+' roof fans. They discharge '+rate(flow)+' in total, matching the supply.':'Extraction has stopped. There is no controlled route for removing stale air.')
     write('allGap',mixed?'Mixed':mm+' mm')
     gaps.value=Math.round(pair*250)

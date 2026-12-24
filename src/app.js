@@ -135,12 +135,14 @@ async function launch(){
   }
   const dayEntry=location.hash==='#sleep-seats'
   const poseLink=/^#sleep-(bay|side)-(100|[1-9]?[0-9])$/.exec(location.hash)
-  const aboard=location.hash==='#cab'||poseLink||dayEntry||location.hash==='#walk'||location.hash==='#sleep'||(!location.hash&&document.body.hasAttribute('data-passenger'))
+  const inspectAir=/^#(sleep-)?(fans|vents)$/.test(location.hash)
+  const aboard=inspectAir||location.hash==='#cab'||poseLink||dayEntry||location.hash==='#walk'||location.hash==='#sleep'||(!location.hash&&document.body.hasAttribute('data-passenger'))
   air=location.hash==='#air'||(!location.hash&&document.body.hasAttribute('data-air'))
   const start=document.body.dataset.class
   const chosen=['DTC','1A','2A','3A','SL'].indexOf(start)
   const modelLink=/^#(?:sleep([1-4])|car([0-2]))$/.exec(location.hash)
   const carIndex=()=>{
+    if(inspectAir)return lastCar
     if(modelLink)return Number(modelLink[1]??modelLink[2])
     if(['#day-set','#sleep-set'].includes(location.hash))return full
     if(location.hash==='#cab')return 0

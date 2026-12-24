@@ -138,13 +138,19 @@ room(inside)
 
 function climate(){
   const people=$('#people').valueAsNumber,rh=$('#humidity').valueAsNumber
-  const result=journey({outside:45,people,rh,sets:4,active:true,solar:true})
+  const result=journey({outside:45,people,rh,sets:4,solar:true})
   put('peopleValue',people)
   put('humidityValue',rh+'%')
-  $('#wet').style.width=result.usedHours/15*100+'%'
-  put('hours',result.runtime<15?result.runtime.toFixed(1)+' h with water / '+(15-result.runtime).toFixed(1)+' h fan only':'15 h with water')
-  $('#temps').innerHTML=[['Supply air',result.supply.toFixed(1)+'°C'],['Cabin with water',result.inside.toFixed(1)+'°C'],['Cabin at hour 15',result.final.toFixed(1)+'°C'],['Water needed for 15 h',Math.round(result.demand)+' L']].map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
-  put('risk',(people>64?'Above '+(people>85?'both proposed capacities':'Tara’s berth count')+'. Stress case only. ':'')+'Steady estimates with 75 W per person and 5 kW of other heat. This concept cannot guarantee comfort in humid heat. A cooled space or operating restrictions would be needed for extreme conditions.')
+  for(const button of all('[data-load]'))pressed(button,Number(button.dataset.load)===people)
+  $('#peopleShare').style.width=100*result.passengers/result.load+'%'
+  put('heatSplit','People '+result.passengers.toFixed(1)+' kW / Other '+result.other+' kW')
+  const rows=[['Outdoor air per person',(result.flow*1000/people).toFixed(1)+' L/s'],['Outside dew point',result.dew.toFixed(1)+'°C'],['Steady cabin estimate',result.inside.toFixed(1)+'°C'],['Heat added over 15 h',Math.round(result.heatEnergy)+' kWh']]
+  $('#temps').innerHTML=rows.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('')
+  put('risk',(people>64?'Above '+(people>85?'both proposed capacities':'Tara’s berth count')+'. Stress case only. ':'')+'Assumes 75 W per person and 5 kW of other heat. Ventilation cannot cool below ambient or remove humidity. Fans alone cannot make extreme heat safe.')
+}
+for(const button of all('[data-load]'))button.onclick=()=>{
+  $('#people').value=button.dataset.load
+  climate()
 }
 $('#people').oninput=$('#humidity').oninput=climate
 climate()

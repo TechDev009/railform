@@ -121,9 +121,19 @@ dd{font:500 14px var(--mono);text-align:right}
 .thermal label{display:block;font-weight:700;margin-top:22px}
 .thermal output{float:right;font:500 17px var(--mono)}
 .thermal input{display:block;width:100%;margin:12px 0}
-.timeline{height:7px;border-radius:8px;background:#ed8050;overflow:hidden;margin:36px 0 10px}
-#wet{height:100%;background:#72e4c6}
-#hours{letter-spacing:.02em}
+.loadBar{height:7px;border-radius:8px;background:#ed8050;overflow:hidden;margin:36px 0 10px}
+#peopleShare{height:100%;background:#72e4c6}
+#heatSplit{font:12px var(--mono);color:#c5d6e2}
+.airViews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,36px);margin-bottom:56px}
+.airViews img{display:block;width:100%;aspect-ratio:1.64;object-fit:cover;margin-bottom:20px}
+.airViews span{font:13px var(--mono);color:#72e4c6;text-transform:uppercase}
+.airViews h3{font-size:clamp(20px,1.8vw,30px);margin:9px 0 12px}
+.airViews p{font-size:15px}
+.airViews a:hover,.dark a:hover{color:#72e4c6}
+.heatLoads{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.heatLoads button{padding:7px 10px;border:1px solid #628092;border-radius:6px;font-size:13px}
+.heatLoads button[aria-pressed=true],.heatLoads button:hover{color:#102534;background:#72e4c6;border-color:#72e4c6}
+@media(max-width:730px){.airViews{grid-template-columns:1fr;gap:36px;margin-bottom:40px}}
 .thermal .link{margin-top:19px}
 .resource{min-height:65px;border-top:1px solid var(--line);font-size:15px;font-weight:750;gap:14px}
 .resource small,.resource a:first-of-type{margin-left:auto}

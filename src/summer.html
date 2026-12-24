@@ -6,21 +6,20 @@
   <div class="studybody">
     <div>
       <div class="trip" aria-live="polite">
-        <div class="tripTop"><span>WITHOUT REFRIGERATION</span><span>480 L &nbsp; / &nbsp; NO REFILLS</span></div>
+        <div class="tripTop"><span>FULL FLOW / CLOSED WINDOWS</span><span id="runTime"></span></div>
         <h3 id="conclusion"></h3>
         <div class="tripstats">
-          <div>With water<strong id="cabinT"></strong></div>
-          <div>At journey end<strong id="endT"></strong></div>
-          <div>Outdoor dew point<strong id="dewT"></strong></div>
+          <div>Supply air<strong id="supplyT"></strong></div>
+          <div>Cabin estimate<strong id="cabinT"></strong></div>
+          <div>Outside dew point<strong id="dewT"></strong></div>
         </div>
-        <div id="timeChart"><div id="wetPart"></div></div>
-        <div class="ends"><span>Departure</span><span id="cutoff"></span><span id="endHour"></span></div>
-        <div id="tripKey"><b>Evaporative stage</b><b id="bypassKey">Ventilation only</b></div>
+        <div id="loadChart"><div id="peoplePart"></div></div>
+        <div id="tripKey"><b id="peopleHeat"></b><b id="shellHeat"></b></div>
       </div>
-      <div class="waterstats">
-        <div>Water rate<b id="litres"></b></div>
-        <div>Trip demand<b id="demand"></b></div>
-        <div>Shortfall<b id="short"></b></div>
+      <div class="heatstats">
+        <div>Heat load<b id="load"></b></div>
+        <div>Heat over trip<b id="heatEnergy"></b></div>
+        <div>Air over trip<b id="volume"></b></div>
       </div>
       <p id="heatSummary"></p>
     </div>
@@ -37,54 +36,19 @@
       <input id="hours" type="range" min="1" max="24" value="15">
       <label for="coolingMode">Roof system</label>
       <select id="coolingMode">
-        <option>All four modules</option><option>One module offline</option><option>Dry bypass / no water</option><option>Power lost</option>
+        <option>Four intake and exhaust pairs</option><option>One pair offline</option><option>Power lost</option>
       </select>
       <label class="windcheck"><input type="checkbox" id="insulate" checked> Reflective roof, insulation and shades</label>
       <p id="operating"></p>
     </div>
   </div>
   <section class="heatCompare">
-    <div><h3>Could ice replace a compressor?</h3><p id="iceResult"></p></div>
-    <div><h3>What I would change</h3><p>Insulate the roof, shade the glass and reduce crowding. Provide powered fresh air at stops. In extreme humid heat, move passengers to cooled accommodation or change the service. Fans alone can increase heat stress.</p></div>
+    <div><h3>Where the breeze comes from</h3><p>Four roof intakes feed the aisle and personal outlets. Twelve recessed cross-flow fans recirculate cabin air. Only the outdoor supply counts toward air exchange. Four exhaust fans discharge stale air.</p></div>
+    <div><h3>Heat limits</h3><p>Air movement cannot refrigerate or remove humidity. WHO cautions that above 40°C fans can heat the body. Extreme heat requires separate operating limits and access to cooled accommodation.</p></div>
   </section>
-  <details class="mechanism"><summary>How the optional evaporative core works</summary>
-    <p>A separate wet stream takes heat through a plate and exits outdoors. The supply air stays dry relative to direct spraying. This stage cannot dehumidify the cabin. Closing the lift windows keeps out unconditioned air while the fans provide fresh air.</p>
-    <svg id="heatPath" role="img" aria-label="A dry air channel feeds the cabin. A second stream turns back across wetted plates and exits outdoors." viewBox="0 0 700 282">
-          <defs>
-            <linearGradient id="ductGrad"><stop stop-color="#f9d4a3"/><stop offset=".84" stop-color="#91ded3"/></linearGradient>
-            <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#006b65"/></marker>
-            <marker id="arrRust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#b85423"/></marker>
-          </defs>
-          <g font-size="17" font-weight="750" fill="#183845" text-anchor="middle">
-            <rect x="148" y="57" width="391" height="155" rx="18" fill="#183845"/>
-            <rect x="162" y="71" width="363" height="59" rx="7" fill="url(#ductGrad)"/>
-            <rect x="162" y="140" width="363" height="59" rx="7" fill="#e2f0fa"/>
-            <text x="81" y="54">Intake</text>
-            <text x="615" y="54">To coach</text>
-            <text x="344" y="27">Sealed dry channel</text>
-            <text x="344" y="171" fill="#426b81" font-size="14">Wet channel</text>
-            <text x="88" y="222">Wet exhaust</text>
-            <text x="88" y="243">to outside</text>
-            <text x="355" y="261" fill="#066f90">Water from underfloor tanks</text>
-            <text x="76" y="88" id="hotIn" fill="#b14c1e" font-family="Mono"></text>
-            <text x="615" y="88" id="coolOut" fill="#006960" font-family="Mono"></text>
-            <g fill="none" stroke-linecap="round" stroke-width="5" class="routes">
-              <path id="dryFlow" d="M33 106H669" stroke="#006b65" marker-end="url(#arrTeal)"/>
-              <path id="wetFlow" d="M563 108Q583 109 583 137V157Q583 184 556 184H41" stroke="#b85423" marker-end="url(#arrRust)"/>
-            </g>
-            <g id="wetPlates" stroke="#328cb3" stroke-width="3" fill="none">
-              <path d="M190 144H496M345 239V211M254 218V211M437 218V211M254 218H437"/>
-              <path d="M191 149q9 11 18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0t18 0"/>
-            </g>
-          </g>
-        </svg>
-    <p id="supplyT"></p>
-  </details>
   <details id="heatBasis"><summary>Calculation assumptions and limits</summary>
-    <p>Steady-state concept with closed windows at sea level. Each working pair supplies and extracts 2,160 m³/h. The separate working air stream uses 70% of the delivered dry-air mass flow. Assumed dew-point effectiveness is 65%. The tank estimate assumes saturated working exhaust, 15% extra water and 480 L usable. Actual heat exchangers, fans, pressure losses, tank mass, water hygiene and roof clearance require validation.</p>
-    <p>Assume 75 W of sensible heat per person plus 5 kW through the protected shell and equipment, or 10 kW in the comparison case. Humidity from people, radiant heat, door openings and uneven airflow can worsen conditions. This estimates air temperature only. It cannot establish thermal safety or permitted occupancy. The 64-berth sleeper and 85-seat day coach have different capacity limits.</p>
-    <p>The bar shows water availability over time at constant weather and occupancy. The two temperatures are steady-state estimates before and after bypass. Real temperatures change gradually. No heat-safety threshold is implied.</p>
-    <p>The ice calculation uses a separate 30°C and at most 60% humidity reference with the same outside-air flow and no heat recovery. It assumes 55 W of moisture load per person and 334 kJ/kg from melting ice. This is an energy comparison, excluding tank and equipment mass. A chilled coil that removes moisture is air conditioning even if its ice is made off the train.</p>
-    <p>Principles from <a href="https://www.nrel.gov/docs/fy13osti/56256-1.pdf" target="_blank" rel="noopener">NREL’s dew-point cooling study</a> and <a href="https://handbook.ashrae.org/handbooks/A23/IP/A23_Ch53/a23_ch53_ip.aspx" target="_blank" rel="noopener">ASHRAE’s evaporative cooling chapter</a>. See Cooling.md in the project for the equations and validation plan.</p>
+    <p>At sea level each working pair supplies and extracts 2,160 m³/h at full speed. The airflow study instead varies flow with occupancy. No credit goes to open windows, personal outlets or recirculation as additional outdoor supply.</p>
+    <p>Assume 75 W sensible heat per person plus 5 kW from the protected shell and equipment, or 10 kW without protection. The steady rise equals this load divided by the heat capacity flow of outdoor air. Humidity affects air properties and dew point. Passenger moisture, radiant heat, door openings, local air speed and thermal transients are outside this model.</p>
+    <p>Time changes the total heat added and air delivered. A steady estimate cannot predict heat exposure or permitted occupancy. See the <a href="https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health" target="_blank" rel="noopener">WHO heat guidance</a> and Cooling.md for assumptions.</p>
   </details>
 </dialog>

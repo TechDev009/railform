@@ -13,6 +13,7 @@
 .key span:before{content:"";display:inline-block;background:#007caa;width:10px;height:10px;margin-right:6px;border-radius:50%}
 .key span+span:before{background:#d35a20}
 .key span+span+span:before{background:#008661}
+.key span:nth-child(4):before{background:#8456b0}
 #slice{width:100%;fill:#304956}
 .routes path{stroke-dasharray:9 10;animation:stream var(--duration,1s) linear infinite}
 #windPaths path{animation-duration:1.2s}
@@ -106,20 +107,20 @@
  #study #heatLink{margin-left:0}
 }
 .trip{background:#143340;color:#fff;padding:23px 25px;border-radius:16px 16px 0 0}
-.tripTop,.ends,#tripKey{display:flex;justify-content:space-between;align-items:center;color:#c7d8df;font:12px Mono;gap:6px}
+.tripTop,#tripKey{display:flex;justify-content:space-between;align-items:center;color:#c7d8df;font:12px Mono;gap:6px}
 .tripTop{letter-spacing:.6px}
 .trip h3{font-size:clamp(22px,2.15vw,30px);letter-spacing:-.9px;line-height:1.2;margin:22px 0}
-.tripstats,.waterstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:13px}
+.tripstats,.heatstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;font-size:13px}
 .tripstats{color:#cddee5}
-.tripstats strong,.waterstats b{display:block;font-size:clamp(20px,2vw,30px);color:white;letter-spacing:-.7px}
+.tripstats strong,.heatstats b{display:block;font-size:clamp(20px,2vw,30px);color:white;letter-spacing:-.7px}
 .tripstats>div:nth-child(2) strong{color:#ffba8d}
-#timeChart{height:20px;margin:22px 0 9px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(125deg,#d97948 0 4px,#ea955a 4px 8px)}
-#wetPart{height:100%;background:#62d1c5;border-right:2px solid white}
+#loadChart{height:20px;margin:22px 0 9px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(125deg,#d97948 0 4px,#ea955a 4px 8px)}
+#peoplePart{height:100%;background:#62d1c5;border-right:2px solid white}
 #tripKey{justify-content:center;gap:24px;margin-top:18px;font:600 13px Manrope}
 #tripKey b:before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;background:#62d1c5;margin-right:6px}
 #tripKey b+b:before{background:#ea955a}
-.waterstats{background:#edf3f2;padding:14px 25px;color:#365363;border-radius:0 0 16px 16px}
-.waterstats b{color:#153340;font-size:20px}
+.heatstats{background:#edf3f2;padding:14px 25px;color:#365363;border-radius:0 0 16px 16px}
+.heatstats b{color:#153340;font-size:20px}
 .heatCompare{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-top:1px solid #d4e0e1;margin:17px 0}
 .heatCompare p,.mechanism p{font-size:13px}
 .mechanism{font-size:13px;font-weight:700;margin:12px 0}
@@ -129,10 +130,10 @@
 @media(max-width:850px){
  .heatCompare{grid-template-columns:1fr;gap:0}
  .trip{padding:16px 13px}
- .tripTop,.ends{font-size:10px;letter-spacing:0}
+ .tripTop{font-size:10px;letter-spacing:0}
  .trip h3{font-size:21px;margin:17px 0}
- .tripstats,.waterstats{font-size:11px;gap:6px}
+ .tripstats,.heatstats{font-size:11px;gap:6px}
  .tripstats strong{font-size:19px}
- .waterstats{padding:10px 13px}.waterstats b{font-size:16px}
+ .heatstats{padding:10px 13px}.heatstats b{font-size:16px}
  #tripKey{font-size:11px;gap:10px}
 }

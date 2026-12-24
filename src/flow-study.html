@@ -2,13 +2,16 @@
   <div class="studyhead">
     <div><div class="eyebrow">VANDE VAYU &nbsp; / &nbsp; NON-AC &nbsp; / &nbsp; 85 SEATS</div>
     <h2 id="studyTitle" tabindex="-1" autofocus>Air through the coach</h2></div>
-    <button id="heatLink">Summer cooling</button><button id="back3d">3D cutaway <span aria-hidden="true">↗</span></button>
+    <button id="heatLink">Summer heat</button><button id="back3d">3D cutaway <span aria-hidden="true">↗</span></button>
   </div>
   <div class="studybody">
     <div class="plate">
-      <div class="key"><span>Outdoor supply</span><span>Exhaust</span><span>Window breeze</span></div>
+      <div class="key"><span>Outdoor supply</span><span>Exhaust</span><span>Window breeze</span><span>Recirculation</span></div>
       <svg id="slice" viewBox="0 0 760 450" role="img" aria-label="Section of Vayu with three seats on one side, the aisle, two seats on the other, lifting lower panes and separate air ducts">
         <defs>
+          <marker id="loopEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.4" markerHeight="3.4" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#8456b0"/></marker>
+          <g id="fanSection"><rect x="-16" y="60" width="32" height="30" rx="6" fill="#eee5fa" stroke="#8456b0" stroke-width="2"/><circle cy="75" r="9" fill="none" stroke="#8456b0" stroke-width="4"/></g>
+          <g id="jet"><rect x="-7" y="134" width="14" height="6" rx="2" fill="#007caa"/></g>
           <pattern id="ports" width="4" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#098d73"/></pattern>
           <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#c4d2d5"/></pattern>
           <g id="rider">
@@ -49,7 +52,10 @@
           <text x="380" y="73" fill="#a84314">EXTRACT</text>
           <g id="seatLabels"><text x="232" y="432">3 SEATS</text><text x="397" y="432">AISLE</text><text x="550" y="432">2 SEATS</text></g>
         </g>
+        <use href="#fanSection" x="300"/><use href="#fanSection" x="460"/>
         <g id="chairSection">
+          <path d="M122 132H330M488 132H630" stroke="#81abb5" stroke-width="6"/>
+          <use href="#jet" x="153"/><use href="#jet" x="234"/><use href="#jet" x="315"/><use href="#jet" x="507"/><use href="#jet" x="588"/>
         <use href="#rider" x="153"/><use href="#rider" x="234"/><use href="#rider" x="315"/>
         <use href="#rider" x="507"/><use href="#rider" x="588"/>
         <g id="standing" fill="#657584">
@@ -59,6 +65,8 @@
         </g>
         </g>
         <g id="bedSection" style="display:none">
+          <path d="M114 89V284M646 88V263" stroke="#81abb5" stroke-width="7"/>
+          <path d="M110 90h12m-12 94h12m-12 96h12M638 92h12m-12 170h12" stroke="#007caa" stroke-width="9"/>
           <rect x="109" y="239" width="327" height="14" fill="#8a6046"/>
           <rect x="110" y="224" width="325" height="16" rx="6" fill="#246b6b"/>
           <circle cx="148" cy="205" r="17" fill="#273d51"/>
@@ -76,16 +84,22 @@
         </g>
         <g fill="none" stroke-width="4.6" stroke-linecap="round" class="routes">
           <g class="powered">
+            <g stroke="#8456b0" stroke-width="3" marker-end="url(#loopEnd)">
+              <path d="M294 92q-13 37 12 1"/><path d="M466 92q13 37-12 1"/>
+            </g>
             <g id="bedFlow" style="display:none">
+              <g stroke="#007caa" stroke-width="3.2" marker-end="url(#blueEnd)">
+                <path d="M123 89h55"/><path d="M123 184h55"/><path d="M123 280h55"/>
+                <path d="M636 92h-44"/><path d="M636 262h-44"/>
+              </g>
               <path stroke="#007caa" marker-end="url(#blueEnd)" d="M267 92Q378 98 451 133T421 244Q385 272 307 277"/>
               <path stroke="#007caa" marker-end="url(#blueEnd)" d="M506 92Q504 164 557 234"/>
               <path stroke="#d35a20" marker-end="url(#orangeEnd)" d="M512 299Q510 101 398 96"/>
             </g>
             <g id="seatFlow"><g stroke="#007caa" marker-end="url(#blueEnd)">
-              <path d="M221 94C221 141 182 131 163 155"/><path d="M238 94Q238 123 236 154"/>
-              <path d="M254 94C267 142 302 116 316 155"/><path d="M271 94Q282 124 357 158"/>
-              <path d="M495 94Q484 127 445 158"/><path d="M520 94Q517 130 510 154"/>
-              <path d="M542 94C549 135 582 127 591 155"/>
+              <path d="M153 140v18"/><path d="M234 140v18"/><path d="M315 140v18"/>
+              <path d="M507 140v18"/><path d="M588 140v18"/>
+              <path d="M260 94Q331 100 356 158"/><path d="M498 94Q482 127 445 158"/>
             </g>
             <g stroke="#d35a20" marker-end="url(#orangeEnd)">
               <path d="M304 256C401 230 319 155 347 98"/><path d="M474 254Q455 227 463 193T431 98"/>
@@ -127,6 +141,7 @@
   <details id="basis"><summary>Assumptions, safety and verification</summary>
     <p>85 seats. Higher loads test ventilation demand only. Standing space, axle load and evacuation need separate review. The arrows show intended routes. Crowds can obstruct jets and wind can reverse. This is a sizing calculation without CFD or measured air speeds.</p>
     <p>Assume 10 L/s per person, up to 2,160 m³/h per working fan at installed pressure. Paired fans balance supply and exhaust. Window flow receives zero credit. Assume perfect mixing and 0.005 L/s of CO₂ per person at steady state. Activity, uneven mixing and blocked outlets can raise local CO₂. Passenger sensible heat assumes 75 W each, excluding solar and equipment heat. Outdoor ventilation cannot refrigerate or dehumidify the air.</p>
+    <p>The recessed fans draw from the cabin and return air to it. Each personal nozzle branches from the filtered supply. Closing a nozzle changes the split between branches. Validate balancing, noise, access and air speeds on a full bay. No additional outdoor air is counted for circulation.</p>
     <p>Proposed controls use passenger counts, outside and zonal CO₂, temperature, humidity, filter pressure and measured airflow. A shortfall needs a crew alarm and a railway-approved contingency. Real use requires full-load testing, including heat, power loss and smoke control.</p>
     <p>The fixed perforated guard would need impact, reach, pinch, retention, fire and emergency-egress tests and approval as an alternative to LHB bars. See the <a href="https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_VI_Furnishing_Draft.pdf#page=14" target="_blank" rel="noopener">LHB manual</a>, <a href="https://rdso.indianrailways.gov.in/uploads/1-ii-%20spec%20for%20EMU-MEMU-163.pdf#page=189" target="_blank" rel="noopener">RDSO suburban study</a> and <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2213.pdf#page=11" target="_blank" rel="noopener">NIST CO₂ examples</a>.</p>
   </details>

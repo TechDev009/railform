@@ -20,7 +20,7 @@ export const nightFleet=[
   {name:'Vande Nila',type:'AC three-tier',code:'3A',ref:'VB Sleeper / LHB',role:'AC three-tier',seats:64,accent:lake,
     features:[high,['Personal spaces','Eight bays with six transverse and two longitudinal berths each. Soft head pads, individual task lights and sealed glazing.']]},
   {name:'Vande Tara',type:'Sleeper',code:'SL',ref:'LHB Sleeper',role:'Non-AC sleeper',seats:64,accent:jade,
-    features:[high,['Open windows','Sixteen bottom-opening panes with fixed transparent guards. Mechanical ventilation and the optional wet core cannot guarantee comfort in humid heat. See the 15-hour study.']]}
+    features:[high,['Personal air','Each bay has eight outlets beneath fixed bunks for sitting and eight at berth level for sleeping. Twelve recessed cross-flow fans circulate cabin air. Sixteen lower panes lift behind clear guards. Fans cannot cool below outdoor temperature.']]}
 ]
 function scheme(i){
   const cloth=[null,wine,fabric[1],lake,fabric[2]][i]
@@ -235,7 +235,7 @@ export function berths(g,i){
       for(let j=-2;j<=2;j++)box(porcelain,0,3.392,t*.825+j*.028,17.7,.016,.014)
     }
   }
-  for(const z of [-1.08,.423,.932]){
+  for(const z of [-1.08,i===4?.245:.423,.932]){
     box(inlay,0,3.394,z,17.7,.04,.076)
     box(diffuser,0,3.371,z,17.59,.011,.035)
   }

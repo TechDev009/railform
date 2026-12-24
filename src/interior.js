@@ -33,9 +33,10 @@ export function fittings(g,i){
       for(const t of sides)box(porcelain,x+t*.228,3.356,0,.011,.027,.285)
     }
     for(const s of sides){
-      box(graphite,x,3.398,s*.551,len/n-.018,.055,.14,.018)
-      box(diffuser,x,3.369,s*.551,len/n-.074,.022,.096,.01)
-      box(oak,x,3.39,s*(i===2?.68:.73),len/n-.012,.034,.093,.012)
+      const lamp=i===2?.239:.551
+      box(graphite,x,3.398,s*lamp,len/n-.018,.055,.14,.018)
+      box(diffuser,x,3.369,s*lamp,len/n-.074,.022,.096,.01)
+      box(oak,x,3.39,s*(i===2?.646:.73),len/n-.012,.034,.093,.012)
       if(i===2)continue
       box(porcelain,x,3.408,s*1.119,len/n-.012,.06,.683,.024)
       box(graphite,x,3.386,s*.862,len/n-.032,.036,.078)
