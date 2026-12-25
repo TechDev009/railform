@@ -1,3 +1,4 @@
+import {engineering} from './scripts/engineering.mjs'
 import {build} from 'esbuild'
 import {readFileSync,writeFileSync} from 'node:fs'
 const font=path=>'data:font/woff2;base64,'+readFileSync('node_modules/@fontsource'+path+'.woff2').toString('base64')
@@ -30,3 +31,5 @@ for(const [code,name] of [['1A','Kesar'],['2A','Raat'],['3A','Nila']]){
 writeFileSync('Neel.html',output.replace('<body>','<body data-passenger data-class="CC">'))
 const section=await build({entryPoints:['src/section.js'],bundle:true,minify:true,write:false,format:'iife'})
 writeFileSync('Conversion.html',readFileSync('src/section.html','utf8').replace('SECTION_SCRIPT',()=>section.outputFiles[0].text))
+
+engineering(homeFonts)

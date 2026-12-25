@@ -41,6 +41,24 @@
     </select></div>
     <button id="exit"><i data-i="close"></i>Exit walk</button>
   </div>
+  <button id="ventToggle" aria-controls="ventPanel" aria-expanded="false" hidden>
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg>
+    Air controls
+  </button>
+  <aside id="ventPanel" hidden aria-label="Personal ventilation">
+    <div class="airLine"><strong>Personal air</strong><button id="ventClose" aria-label="Collapse controls">×</button></div>
+    <div id="ventStatus" aria-live="polite"></div>
+    <fieldset id="ventFields">
+      <div class="airLine"><button id="ventPrev" aria-label="Previous outlet">‹</button><select id="outlet" aria-label="Select outlet"></select><button id="ventNext" aria-label="Next outlet">›</button></div>
+      <label>Opening<input type="range" id="opening" min="0" max="100" step="5"><output for="opening" id="openingVal"></output></label>
+      <label><span id="aLabel">Along</span><input type="range" id="angleA" min="-35" max="35"><output for="angleA" id="angleAVal"></output></label>
+      <label><span id="bLabel">Across</span><input type="range" id="angleB" min="-35" max="35"><output for="angleB" id="angleBVal"></output></label>
+      <div class="airLine"><button id="locateVent">Find vent</button><button id="resetVent">Reset vent</button></div>
+    </fieldset>
+    <div class="airLine"><button id="ventPaths">Air trails</button><button id="singlePath">Selected only</button><button id="animToggle">Pause</button></div>
+    <div class="airLine"><select id="fanSpeed" aria-label="Ceiling fan speed"><option value="0">Fans off</option><option value="1">Fans · Low</option><option value="2">Fans · Medium</option><option value="3">Fans · High</option></select><button id="fanInspect">Inspect fan</button></div>
+    <p id="flowHelp"></p><small>Illustrative paths · No CFD data</small>
+  </aside>
   <div class="navigation">
     <div class="walking">
       <button data-move id="back" aria-label="Walk backwards" title="Hold to walk backwards"><i data-i="down"></i></button>
@@ -68,7 +86,7 @@
 <aside id="legend" hidden>
   <div><b>Fresh air</b> <span id="supplyLabel"></span></div>
   <div><b>Exhaust</b> <span id="extractLabel"></span></div>
-  <div><b style="color:#15a793">Circulation</b> 12 recessed fans</div>
+  <div><b style="color:#15a793">Circulation</b> 12 recessed fans <button id="airPause">Pause</button></div>
   <small id="airState"></small><button id="studyLink"></button>
 </aside>
 <dialog id="details"><button id="close" aria-label="Close"><i data-i="close"></i></button><div id="copy"></div></dialog>

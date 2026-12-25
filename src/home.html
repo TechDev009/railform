@@ -11,18 +11,19 @@
 <body>
 <header><div class="wrap row">
 <a class="brand" href="#fleet"><svg viewBox="0 0 48 34" width="44" height="32" fill="currentColor" aria-hidden="true"><path d="M1 25 13 5Q15 2 19 2H45L40 10H20L11 25Z"/><path d="M13 31 23 14H38L33 22H28L35 31H24L21 27L19 31Z" fill="#ec5222"/></svg>Railform</a>
-<nav><a href="#fleet">Fleet</a><a href="#interiors">Interiors</a><a href="#conversion">Berth design</a><a href="#climate">Ventilation</a><a href="#files">Downloads</a></nav>
+<nav><a href="#fleet">Fleet</a><a href="#interiors">Interiors</a><a href="#conversion">Berth design</a><a href="#climate">Ventilation</a><a href="#files">Files</a><a href="Engineering.html">Engineering ↗</a></nav>
 <a class="btn" href="Railform-Design-Brief.pdf"><i data-icon="document"></i>Design brief <span>PDF</span></a>
 </div></header>
 <main>
 <section id="fleet">
 <div class="wrap hero">
 <div class="identity">
-<div class="kicker">Indian rail concepts <b id="serial"></b></div>
+<div class="kicker">Indian broad gauge <b id="serial"></b></div>
 <h1>Vande <span id="model">Aero</span></h1>
 <div class="role"><b id="role"></b><span id="class"></span></div>
 <p id="intro"></p>
-<div class="actions"><a class="btn primary" id="board"><i data-icon="walk"></i>Walk inside</a><a class="btn outline" id="studio">Full studio <i data-icon="open"></i></a></div>
+<div class="actions"><a class="btn primary" id="board"><i data-icon="walk"></i>Walk inside</a><a class="btn outline" id="studio">3D studio <i data-icon="open"></i></a></div>
+<a class="airJump" href="#climate"><span>Ventilation</span> Explore 213 personal vents ↘</a>
 </div>
 <div class="viewport">
 <div class="views segmented"><button data-camera="perspective" aria-pressed="true"><i data-icon="box"></i>Exterior</button><button data-camera="cut"><i data-icon="cut"></i>Cutaway</button><button data-camera="side"><i data-icon="side"></i>Side</button></div>
@@ -36,7 +37,7 @@
 </section>
 
 <section class="wrap block" id="specifications">
-<div class="section-head"><div><div class="kicker">01 / Vehicle layout</div><h2 id="specTitle"></h2></div><p id="detail"></p></div>
+<div class="section-head"><div><div class="kicker">01 / Vehicle dimensions</div><h2 id="specTitle"></h2></div><p id="detail"></p></div>
 <div class="drawing"><div class="row micro"><span id="drawingTitle"></span><a id="downloadModel" download>Download GLB <i data-icon="down"></i></a></div>
 <div class="profile"><div class="dim">24,000 mm <span>coupling pitch</span></div><img id="profile" alt="Side elevation"><div class="dim bottom">14,900 mm <span>bogie centres</span></div></div>
 </div>
@@ -46,14 +47,14 @@
 </section>
 
 <section id="interiors" class="light block"><div class="wrap">
-<div class="section-head"><div><div class="kicker">02 / Passenger experience</div><h2>Inside the coach</h2></div><p>Compare each cabin from passenger height. In the walkthrough, drag to look around and use the arrows or WASD to move along the aisle.</p></div>
+<div class="section-head"><div><div class="kicker">02 / Interior study</div><h2>Inside the coach</h2></div><p>Compare each cabin from passenger height. In the walkthrough, drag to look around and use the arrows or WASD to move along the aisle.</p></div>
 <div class="row roomnav"><div class="segmented" id="cabins"></div><div class="segmented" id="times"><button data-time="day">Seating</button><button data-time="night">Berths</button></div></div>
 <figure><img loading="lazy" id="saloon" alt=""><figcaption><div><div id="interiorClass" class="micro"></div><h3 id="interiorName"></h3></div><a id="enter" class="btn white">Enter coach <i data-icon="open"></i></a></figcaption></figure>
 <div class="roomtext row"><p id="interiorCopy"></p><a class="link" href="Compare.html">Compare interiors <i data-icon="open"></i></a></div>
 </div></section>
 
 <section id="conversion" class="wrap block">
-<div class="section-head"><div><div class="kicker">03 / Furniture kinematics</div><h2>From seat to sleeper</h2></div><p>Drag the slider to move the actual seat components. Open the 3D view at any point to check the space around the moving panel.</p></div>
+<div class="section-head"><div><div class="kicker">03 / Berth mechanism</div><h2>Seat to berth</h2></div><p>Drag the slider to move the actual seat components. Open the 3D view at any point to check the space around the moving panel.</p></div>
 <div class="split">
 <div class="diagram">
 <div class="row"><small id="view"></small><small id="phase"></small></div>
@@ -72,11 +73,16 @@
 </section>
 
 <section id="climate" class="dark block"><div class="wrap">
-<div class="section-head"><div><div class="kicker">04 / Non-AC design</div><h2>A vent for every passenger</h2></div><p>Both non-AC coaches use 12 ceiling fans inspired by Japan’s Linedelier. Each fan draws in cabin air through a flush grille and sends it back through angled vanes. A separate roof system brings in outdoor air.</p></div>
+<div class="section-head"><div><div class="kicker">04 / Non-AC design</div><h2>Follow the air</h2></div><p>Select a seat or berth and open its 3D view. Move the nozzle, change the opening or isolate a single jet. The trails show the intended route of the air. Actual speed and throw need testing.</p></div>
+<div class="airMap">
+<div class="mapHeader"><div class="segmented"><button data-layout="2S">Vayu · 2S</button><button data-layout="day">Tara · Seats</button><button data-layout="SL">Tara · Berths</button></div><a href="Outlet-schedule.csv" download>Outlet schedule ↓ CSV</a></div>
+<div class="mapBody"><div><div class="mapScroll"><div id="outletMap" aria-label="Personal vents by place number"></div></div><p id="mapCaption"></p></div>
+<div class="socket"><span id="mapSlot"></span><h3 id="mapPlace"></h3><p id="mapHeight"></p><a id="mapGo" class="btn white"></a></div></div>
+</div>
 <div class="airViews">
-<a href="Walkthrough.html#fans"><img src="previews/Ceiling-fans.jpg" loading="lazy" alt="Two rows of recessed fans beside the centre extract duct"><span>01 / Ceiling</span><h3>Cross-flow fans ↗</h3><p>Six cartridges on each side sit between the supply and exhaust ducts. The rotors stay behind the ceiling liner.</p></a>
-<a href="Walkthrough.html#vents"><img src="previews/Vayu-vents.jpg" loading="lazy" alt="Two circular vents set into the underside of the luggage rack"><span>02 / Vayu</span><h3>85 seat vents ↗</h3><p>Five directional nozzles per row sit beneath the luggage racks. Each passenger can aim a separate stream of air.</p></a>
-<a href="Tara.html#sleep-vents"><img src="previews/Tara-vents.jpg" loading="lazy" alt="Tara bay with recessed daytime vents and outlets at the ends of the berths"><span>03 / Tara</span><h3>64 seats, 64 berths ↗</h3><p>Seat outlets stay under the fixed bunks. Separate outlets reach each sleeping tier and both side berths. All 128 stay clear of the folding panels by design.</p></a>
+<a href="Walkthrough.html#fans"><img src="previews/vayu-fan.jpg" loading="lazy" alt="Exposed cross-flow rotor with a mint circulation path"><span>01 / Ceiling</span><h3>Cross-flow fans ↗</h3><p>Inspect a spinning rotor with its grille removed. Twelve Japanese-inspired fans circulate cabin air independently of the roof intakes.</p></a>
+<a href="Walkthrough.html#vents"><img src="previews/vayu-flow.jpg" loading="lazy" alt="Vayu seat-level jets beneath each luggage rack"><span>02 / Vayu</span><h3>85 seat vents ↗</h3><p>Five directional nozzles per row sit beneath the luggage racks. Each passenger can aim a separate stream of air.</p></a>
+<a href="Tara.html#sleep-vents"><img src="previews/tara-flow.jpg" loading="lazy" alt="Individual air paths in the three-tier sleeper bay"><span>03 / Tara</span><h3>64 seats, 64 berths ↗</h3><p>Seat outlets stay under the fixed bunks. Separate outlets reach each sleeping tier and both side berths. Switch between sitting and sleeping to follow the changeover.</p></a>
 </div>
 <div class="air split"><div>
 <img src="previews/2S.jpg" loading="lazy" alt="Vayu saloon with lower window openings and overhead air distribution">
@@ -97,9 +103,14 @@
 </div></section>
 
 <section id="files" class="block wrap">
-<div class="section-head"><div><div class="kicker">05 / Manufacturer review</div><h2>Design package</h2></div><p>Start with the illustrated review brief. The GLB files contain presentation meshes. Use the DXF to compare furniture positions at full scale in millimetres.</p></div>
+<div class="section-head"><div><div class="kicker">05 / Manufacturer review</div><h2>Engineering files</h2></div><p>Review geometry, calculations and open design questions in the technical dossier. The presentation meshes use metres. The DXF and outlet schedule use millimetres.</p></div>
 <div class="resources">
-<div><a class="resource" href="Railform-Design-Brief.pdf">Design brief <small>PDF</small><i data-icon="down"></i></a>
+<div><a class="resource dossier" href="Engineering.html">Technical dossier <small>Read online ↗</small></a>
+<a class="resource" href="Engineering-Review.pdf">Engineering review <small>PDF</small><i data-icon="down"></i></a>
+<a class="resource" href="Outlet-schedule.csv" download>213 outlet coordinates <small>CSV</small><i data-icon="down"></i></a>
+<a class="resource" href="Operating-cases.csv" download>Air and heat cases <small>CSV</small><i data-icon="down"></i></a>
+<a class="resource" href="Verification-register.csv" download>Verification register <small>CSV</small><i data-icon="down"></i></a>
+<a class="resource" href="Railform-Design-Brief.pdf">Design brief <small>PDF</small><i data-icon="down"></i></a>
 <a class="resource" href="Berth-sections.dxf" download>Berth sections <small>DXF</small><i data-icon="down"></i></a>
 <a class="resource" href="Conversion.md" download>Mechanisms <small>MD</small><i data-icon="down"></i></a>
 <a class="resource" href="Ventilation.md" download>Airflow budget <small>MD</small><i data-icon="down"></i></a>

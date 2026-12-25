@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Railform | Engineering review RF-02</title>
+<style>FONTS
+STYLE</style></head><body>
+<nav><a href="index.html">↖ Railform</a><a href="#geometry">Geometry</a><a href="#berths">Berths</a><a href="#hardware">Ventilation</a><a href="#loads">Air budget</a><a href="#heat">Heat</a><a href="#tests">Verification</a><a href="Engineering-Review.pdf">PDF ↓</a></nav>
+<main>
+<section id="geometry">
+<header><b>Railform / Design basis</b> Indian broad gauge</header>
+<h1>Vehicle interfaces and layout</h1>
+<p>RF-02 is a feasibility study for a common passenger body and a separate driving trailer. The immediate decision is whether to prototype one five-seat row and one three-tier bay. Class capacities are targets pending allocation of service space.</p>
+<div class="scroll"><svg class="diagram" viewBox="0 0 1000 182" role="img" aria-label="Nominal vehicle dimensions in millimetres, side elevation">
+<image href="previews/Vayu-side.webp" x="88" y="-37" width="824" height="259" preserveAspectRatio="none"/>
+<g stroke="#446774" fill="none"><path d="M104 50V16H896V50M254 136V161H746V136M104 9V23M896 9V23M254 155v12m492-12v12"/></g>
+<g fill="#edf4f3"><path d="M367 5h266v22H367zM367 149h266v24H367z"/></g>
+<g font-family="DM Mono" font-size="13" text-anchor="middle" fill="#153640"><text x="500" y="20">24 000 / COUPLING PITCH</text><text x="500" y="165">14 900 / BOGIE CENTRES</text></g></svg></div>
+<div class="scroll"><table><thead><tr><th>Reference</th><th>Nominal mm</th><th>Interface to resolve</th></tr></thead><tbody>
+<tr><td>Body</td><td>23,540 long × 3,240 wide</td><td>Check construction tolerances, roof equipment and projecting fittings.</td></tr>
+<tr><td>Track and running gear</td><td>1,676 gauge / 2,560 wheelbase</td><td>Confirm bogie interfaces, wheel wear and dynamic swept envelope.</td></tr>
+<tr><td>Floor and wheel</td><td>1,303 floor / 915 wheel</td><td>Reference passenger coach on new wheels. Aero uses 952 mm wheels.</td></tr>
+<tr><td>Day formation</td><td>72,000 pitch sum</td><td>Aero 44, Neel 64 and Vayu 85 give 193 seats.</td></tr>
+<tr><td>Overnight formation</td><td>120,000 pitch sum</td><td>Aero 44 seats plus 24, 48, 64 and 64 berths in 1A, 2A, 3A and SL.</td></tr>
+</tbody></table></div>
+<aside><b>Packaging decision</b> Neither formation includes a motor car. Confirm traction, braking, power collection, coupler allowances, crash loads, accessibility, toilets and emergency exits before freezing the layout.</aside>
+<div class="links"><a href="Railform-Design-Brief.pdf">Illustrated brief</a><a href="index.html#files">Vehicle meshes</a><a href="README.md">Basis and references</a></div>
+<footer>Railform / Feasibility only <span>Nominal datums / schematic view</span></footer>
+</section>
+<section id="berths">
+<header><b>Railform / Interior</b> Kinematics</header>
+<h2>From sitting to sleeping</h2>
+<article><figure><img src="previews/SL-Day.jpg" alt="Tara with upright sofa backs"><figcaption>Tara / Upright bench backs</figcaption></figure><figure><img src="previews/SL.jpg" alt="Tara with backrest in middle berth position"><figcaption>Tara / Middle berths deployed</figcaption></figure></article>
+<div class="scroll"><table><thead><tr><th>Layout</th><th>Lower surface mm</th><th>Seat height</th><th>Hinge height</th><th>Moving panel</th><th>Night position</th></tr></thead>
+<tbody><tr><td>1A Kesar</td><td>1,860 × 773</td><td>452</td><td>1,253</td><td>708</td><td>Stows beneath upper</td></tr>
+<tr><td>2A Raat</td><td>1,860 × 740</td><td>452</td><td>1,253</td><td>708</td><td>Stows beneath upper</td></tr>
+<tr><td>3A Nila / SL Tara</td><td>1,860 × 665</td><td>399</td><td>989</td><td>572</td><td>Middle berth</td></tr></tbody></table></div>
+<article><div><h3>Transverse mechanism</h3><p>The back rotates from 81° above horizontal. In 3A and SL, head pads retract 121 mm before the tray reaches level. Two modelled pins travel 23 mm at the end of the stroke. Check redundant support, damped descent and latch indication.</p></div>
+<div><h3>Side mechanism</h3><p>Both 511 mm pans slide inward while 464 mm backs follow guides. Verify the 6 mm centre seam, runner engagement and anti-lift retention. Load the centre joint and check the sweep against the new air branches.</p></div></article>
+<aside><b>Clearance hold point</b> The middle bed has about 435 mm of nominal space before bedding. Measure local projections, including the vent face, with a loaded mattress and the complete ladder. The floor is zero for these dimensions.</aside>
+<div class="links"><a href="Conversion.html">Moving section</a><a href="Berth-sections.dxf" download>DXF in mm</a><a href="Conversion.md">Mechanism notes</a></div>
+<footer>Railform / Feasibility only <span>Eight bays at 2,212.5 mm pitch</span></footer>
+</section>
+<section id="hardware">
+<header><b>Railform / Air system</b> Hardware</header>
+<h2>Separate outdoor and circulating air</h2>
+<div class="scroll"><svg class="diagram" viewBox="0 0 1000 205" role="img" aria-label="Outdoor supply branches into personal and shared outlets. Local circulation is a separate loop.">
+<defs><marker id="head" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#184553"/></marker></defs>
+<g fill="#fff" stroke="#92b2b4"><rect x="20" y="62" width="170" height="80"/><rect x="234" y="62" width="158" height="80"/><rect x="445" y="17" width="155" height="60"/><rect x="445" y="127" width="155" height="60"/><rect x="650" y="62" width="125" height="80"/><rect x="820" y="62" width="159" height="80"/></g>
+<g stroke-width="2.5" marker-end="url(#head)" fill="none"><path d="M190 102H230" stroke="#0076a1"/><path d="M392 102h24V47h25" stroke="#0076a1"/><path d="M392 102h24v55h25" stroke="#0076a1"/><path d="M600 47h25v43h21" stroke="#0076a1"/><path d="M600 157h25v-43h21" stroke="#0076a1"/><path d="M775 102h41" stroke="#bd632d"/><path d="M675 62V35q0-15 15-15h42q15 0 15 15v23" stroke="#08856d"/></g>
+<g font-size="15" text-anchor="middle" fill="#173a43" font-weight="700"><text x="105" y="97">4 roof intakes</text><text x="105" y="119">Filters + fans</text><text x="313" y="97">2 longitudinal</text><text x="313" y="119">supply ducts</text><text x="522" y="43">18 shared</text><text x="522" y="62">diffusers</text><text x="522" y="152">Personal</text><text x="522" y="172">outlets</text><text x="713" y="108">Saloon</text><text x="900" y="97">7 grilles</text><text x="900" y="119">4 exhaust fans</text><text x="849" y="30" fill="#066853">12 local fans</text></g>
+</svg></div>
+<div class="scroll"><table><thead><tr><th>Assembly per coach</th><th>Qty</th><th>Geometry and location</th><th>Open interface</th></tr></thead><tbody>
+<tr><td>Intake / exhaust</td><td>4 + 4</td><td>Intakes at X ±7.29, ±8.40 m. Extract at ±1.70, ±2.84 m.</td><td>Rain separation, filtration, external pressure and re-entry.</td></tr>
+<tr><td>Ceiling cartridges</td><td>12</td><td>Two banks of six. Approximate casing envelope 1,462 × 214 × 180 mm.</td><td>Motor, bearings, vibration mounts, grille retention and service access.</td></tr>
+<tr><td>Cross-flow rotor</td><td>12</td><td>18 illustrated blades per drum, 1,300 mm axial length. Shaft along X.</td><td>Fan curve, sound power, guard spacing and imbalance limits.</td></tr>
+<tr><td>Local branches</td><td>85 / 128</td><td>Vayu rack rails. Tara fixed upper frames and end risers.</td><td>Branch losses, shut-off leakage and strength after recessing.</td></tr>
+</tbody></table></div>
+<aside><b>Supply boundary</b> Size the filtered outside air independently. A running cartridge can move cabin air even where fresh air is inadequate. Its flow must never be added to the outdoor supply.</aside>
+<div class="links"><a href="Walkthrough.html#fans">Inspect Vayu rotor</a><a href="Tara.html#sleep-fans">Inspect Tara rotor</a><a href="Airflow.html">Roof cutaway</a></div>
+<footer>Railform / Feasibility only <span>Flows shown schematically</span></footer>
+</section>
+<section id="outlets">
+<header><b>Railform / Passenger controls</b> Terminal schedule</header>
+<h2>213 outlets across two coaches</h2>
+<article><figure><img src="previews/Vayu-vents.jpg" alt="Vayu rack outlets"><figcaption>2S / Vayu rack rail</figcaption></figure><figure><img src="previews/Tara-vents.jpg" alt="Tara fixed frame and end wall outlets"><figcaption>SL / Tara fixed frame and end rail</figcaption></figure></article>
+<div class="scroll"><table><thead><tr><th>IDs</th><th>Use</th><th>Count</th><th>Centre above floor</th><th>Positive aim axes A / B</th></tr></thead><tbody>
+<tr><td>2S-S01 to S85</td><td>17 rows of five seats</td><td>85</td><td>1,657 mm</td><td>X / Z</td></tr>
+<tr><td>SL-S01 to S64</td><td>Six bench and two side seats per bay</td><td>64</td><td>1,492 / 1,395 mm</td><td>X / Z</td></tr>
+<tr><td>SL-B, places 1-6 per bay</td><td>Lower, middle, upper on each side</td><td>48</td><td>693 / 1,282 / 1,863 mm</td><td>X / Y</td></tr>
+<tr><td>SL-B, places 7-8 per bay</td><td>Side lower and upper</td><td>16</td><td>1,141 / 1,803 mm</td><td>Z / Y</td></tr></tbody></table></div>
+<article><div><h3>Coordinates and controls</h3><p>Origin at rail level below coach centre. X runs along the vehicle away from the cab end, Y points up, Z crosses the coach. Add tan(A) and tan(B) along the listed axes to the normal, then normalise. The CSV gives the default unit vector.</p></div>
+<div><h3>Mode selection</h3><p>Tara illustrates one bank of 64 active at a time. Personal paths pause during conversion. The proposed selector needs end-position detection, fallback ventilation and maintenance access. Verify reach at each berth.</p></div></article>
+<aside><b>Viewer limits</b> ±35° in each local plane and 0-100% opening are visual control ranges. Neither flow calibration nor a physical swivel clearance is implied. Rotation is slowed. GLBs preserve the static vent hardware.</aside>
+<div class="links"><a href="Outlet-schedule.csv" download>Coordinates and aim vectors</a><a href="index.html#climate">Select any terminal</a></div>
+<footer>Railform / Feasibility only <span>XYZ in mm / Y floor = 1,303</span></footer>
+</section>
+<section id="loads">
+<header><b>Railform / Calculation 01</b> Demand-controlled outdoor air</header>
+<h2>Supply margin and single faults</h2>
+<p>For this study allow 10 L/s of outdoor air per person. Each working pair comprises an intake and a matching exhaust fan. Assume 2,160 m³/h per pair at installed resistance. Neither the duty point nor the target has been approved for this service.</p>
+FLOW_MATRIX
+<article><div><h3>Demand and mixing</h3><p>Target = 36 × people in m³/h. Supply equals the smaller of demand and installed capacity. At steady state divide 0.005 L/s of CO₂ per person by outdoor L/s per person and multiply by one million. Poor mixing can raise local concentrations.</p></div>
+<div><h3>Terminal allocation</h3><p>At 200 people, 2,000 L/s is available in the four-pair demand case. Reserving an illustrative 2 L/s for each Vayu nozzle leaves 1,830 L/s for the 18 shared diffusers, or about 102 L/s each. Measure actual branch pressure and throw.</p></div></article>
+<aside><b>Electrical sensitivity</b> With 400 Pa per path and 60% overall efficiency, two paths at 2.4 m³/s require about 3.2 kW, or 48 kWh over 15 hours. Add the 12 cartridge motors and controls separately after selection. Verify station supply and fault isolation.</aside>
+<div class="links"><a href="Operating-cases.csv" download>126 calculation cases</a><a href="Ventilation.html">Run the airflow study</a><a href="Ventilation.md">Sizing notes</a></div>
+<footer>Railform / Feasibility only <span>Above 64 in Tara or 85 in Vayu = stress case</span></footer>
+</section>
+<section id="heat">
+<header><b>Railform / Calculation 02</b> Full outdoor flow</header>
+<h2>Summer heat and operating limits</h2>
+<p>The heat case runs every available intake at full duty with windows closed. Incoming air stays at outdoor temperature. Assume 75 W of sensible heat per passenger plus 5 kW of shell and equipment heat. The CSV also includes a 10 kW comparison.</p>
+HEAT_MATRIX
+<article><div><h3>Heat carried out</h3><p>Steady cabin rise equals sensible load in kW divided by dry-air mass flow times moist-air specific heat. At 45°C and 60% RH, 200 people plus other sources add 20 kW. The four-pair estimate is 52.4°C. The 15-hour total is thermal input, distinct from electricity use.</p></div>
+<div><h3>Exposure limits</h3><p>The estimate omits passenger moisture, solar variation, thermal storage, door openings, radiant temperature and local drafts. No refrigeration or dehumidification is available. With power lost, a steady temperature cannot be inferred from this model.</p></div></article>
+<aside><b>Critical risk</b> WHO cautions that fans can heat the body above 40°C. Do not treat the visual breeze as evidence of safe operation. Obtain route-specific thermal limits, crew actions and cooled accommodation plans before any occupied trial.</aside>
+<div class="links"><a href="Summer.html">Change weather and load</a><a href="Cooling.md">Equations and assumptions</a><a href="https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health">WHO heat guidance</a></div>
+<footer>Railform / Feasibility only <span>Steady, well-mixed estimate at sea level</span></footer>
+</section>
+<section id="tests">
+<header><b>Railform / Open verification</b> Layout and hardware</header>
+<h2>Prototype release checks</h2>
+<p>Use the following activities to scope a prototype. Each line is open. The reviewing railway and manufacturer must identify the governing requirements, responsible discipline, acceptance thresholds and evidence before starting the relevant test.</p>
+CHECKS_A
+<article><div><h3>Window geometry</h3><p>The lower sash lifts 400 mm from a sill 795 mm above the floor. The proposed guard has a 16 mm pitch and 10 mm holes across opposite vertices of a regular dodecagon. Gross open fraction is about 29.3% before overlap.</p></div>
+<div><h3>Guard acceptance</h3><p>A clear insert needs separate assessment against railway window requirements. Verify anti-drop catches, emergency release, pressure pulses, visibility and cleaning. The model does not establish guard strength or emergency escape.</p></div></article>
+<div class="links"><a href="Verification-register.csv" download>Download verification register</a><a href="Window.html">Operate the sash</a></div>
+<footer>Railform / Feasibility only <span>Open items G01 to A01</span></footer>
+</section>
+<section id="evidence">
+<header><b>Railform / Open verification</b> System performance</header>
+<h2>Evidence for the design review</h2>
+CHECKS_B
+<h3>Reference basis</h3>
+<p>Use the <a href="https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_I_Introduction_Draft.pdf#page=19">RDSO revised LHB manual, introduction</a> for reference dimensions and the <a href="https://rdso.indianrailways.gov.in/uploads/files/Revised_LHB_Manual_Vol_II_Chapter_VI_Furnishing_Draft.pdf#page=13">furnishing chapter</a> for window context. Confirm the controlled revisions with the railway. <a href="https://www.giho.mitsubishielectric.co.jp/giho/pdf/1967/6702.pdf#page=81">Mitsubishi Electric’s Linedelier</a> informed the recessed fan concept.</p>
+<p>The CO₂ example uses a study assumption informed by <a href="https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2213.pdf#page=11">NIST Technical Note 2213</a>. See <a href="https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health">WHO heat guidance</a> for the fan warning. None of these sources certifies this design.</p>
+<aside><b>Requested response</b> Identify the first packaging conflict, the minimum mock-up needed to resolve it and the approval path. Return the verification register with named owners, evidence locations and dispositions.</aside>
+<footer>Railform / Feasibility only <span>Open items A02 to M01</span></footer>
+</section>
+</main></body></html>

@@ -10,7 +10,15 @@ Both coaches have six cross-flow cartridges on each side of the ceiling. A horiz
 
 - **Vayu** has 17 rows of five nozzles. Each row has a two-place and a three-place branch beneath the luggage racks. The aim is individual direction and flow control.
 - **Tara** has eight bays. Each has six transverse and two side seat outlets beneath the fixed upper bunks, plus six transverse and two side berth outlets on fixed end rails. Both sets stay in place throughout conversion. A proposed selector would prioritise the occupied set and maintain background ventilation through the shared diffusers. Control valves and position sensing remain to be designed.
-- **Prototype tests** should cover the full travel of every mechanism, bedding, finger protection, contact with heads, service access and cleaning. The fixed bunk requires a structural check before integrating the recessed branch. The 3D model represents duct envelopes and nozzle positions. It does not simulate pressure, moving rotors or adjustable valves.
+- **Prototype tests** should cover the full travel of every mechanism, bedding, finger protection, contact with heads, service access and cleaning. The fixed bunk requires a structural check before integrating the recessed branch. The 3D model represents duct envelopes and nozzle positions. The website animates the rotors and visualises adjustment. It does not calculate local pressures, motor duty, jet interactions or measured throw.
+
+## Inspect a jet
+
+Use the [numbered map](index.html#climate) or open [2S seat 43](Walkthrough.html#seat-43), [SL seat 43](Tara.html#sleep-seat-43) or [SL berth 43](Tara.html#sleep-berth-43). In a walkthrough, open **Air controls** or tap a visible active nozzle. The arrows and selector move the camera between outlets. **Find vent** returns the camera to the selected place. **Inspect fan** reveals the rotor by hiding the grilles. Exit inspection to restore them.
+
+Opening and the two aim angles belong to the selected outlet. **Reset vent** restores its initial settings. **Selected only** isolates the jet. **Air trails** toggles the diagram independently of the rotor. A system preference for reduced motion starts the viewer paused. Choose **Play** to animate it. A setting survives walking, camera changes and Tara conversion within the current page. Reloading resets the study.
+
+The illustrative jet direction is the unit vector of the face normal plus two orthogonal slopes. The [outlet schedule](Outlet-schedule.csv) records the outlet centres, face normals, default aim and resulting vectors. The [engineering dossier](Engineering.html#outlets) defines the local axes. Jet length, width and streak speed are visual cues. A nozzle adjustment does not rebalance the separate whole-coach calculation. Open opposite windows allow an illustrative local wind path when crosswind is enabled. Rotors and trails are viewer effects. The GLBs preserve the hardware and Tara conversion clip.
 
 ## What a seated passenger would experience
 

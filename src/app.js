@@ -1,3 +1,4 @@
+import {inspection} from './outlets.js'
 import {conversion} from './conversion.js'
 import {motionClips} from './mechanism.js'
 import {summerStudy} from './summer.js'
@@ -135,7 +136,7 @@ async function launch(){
   }
   const dayEntry=location.hash==='#sleep-seats'
   const poseLink=/^#sleep-(bay|side)-(100|[1-9]?[0-9])$/.exec(location.hash)
-  const inspectAir=/^#(sleep-)?(fans|vents)$/.test(location.hash)
+  const inspectAir=inspection(location.hash)
   const aboard=inspectAir||location.hash==='#cab'||poseLink||dayEntry||location.hash==='#walk'||location.hash==='#sleep'||(!location.hash&&document.body.hasAttribute('data-passenger'))
   air=location.hash==='#air'||(!location.hash&&document.body.hasAttribute('data-air'))
   const start=document.body.dataset.class
@@ -151,7 +152,7 @@ async function launch(){
     return aboard||air?2:0
   }
   load(carIndex())
-  if(dayEntry)updateConversion(0,true)
+  if(dayEntry||sleeper&&inspectAir?.day)updateConversion(0,true)
   if(poseLink)updateConversion(parseInt(poseLink[2],10)/100,true)
   if(aboard)$('#walk').click()
   if(poseLink?.[1]==='side'&&chosen>1){

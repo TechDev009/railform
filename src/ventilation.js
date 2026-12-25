@@ -1,4 +1,4 @@
-import {circulation,personalAir,airJets} from './personal-air.js'
+import {circulation,personalAir} from './personal-air.js'
 import {bays,bayCentre} from './service.js'
 import {scenario} from './air-budget.js'
 import {pairedOpening,sill} from './windows.js'
@@ -61,10 +61,12 @@ function machine(g,x,supply){
   section(supply?'Supply fans':'Extraction fans')
   rod(iron,[x,3.766,0],[x,3.924,0],.085,28)
   rod(steel,[x,3.923,0],[x,3.942,0],.064,24)
+  section(supply?'Intake rotors':'Exhaust rotors')
   for(let k=0;k<8;k++){
     const a=k*pi/4
     box(mat,x+.167*Math.cos(a),3.852,.167*Math.sin(a),.201,.018,.093,.008,[supply?.4:-.4,-a,0,'YXZ'])
   }
+  section(supply?'Supply fans':'Extraction fans')
   for(let k=0;k<36;k++){
     const a=k*pi/18
     box(graphite,x+.274*Math.cos(a),3.844,.274*Math.sin(a),.014,.151,.051,0,[0,-a,0])
@@ -167,7 +169,6 @@ export function airDiagram(){
     for(const x of [1.926,3.852,5.778])arrow(0xf47d36,[x*t,2.727,0],[x*t,3.364,0],.042)
     arrow(0xffd6a2,[5.33*t,3.75,0],[3.61*t,3.75,0],.044)
   }
-  airJets(arrow)
   const driven=group.children.slice()
   const pairs=[]
   for(let i=0;i<bays;i++){

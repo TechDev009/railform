@@ -6,6 +6,15 @@ Railform is an independent study of seven Indian broad-gauge rail vehicles. The 
 
 [![Vande Aero driving trailer](previews/Aero.webp)](https://techdev009.github.io/railform/)
 
+## Engineering review RF-02
+
+- [Read the technical dossier](https://techdev009.github.io/railform/Engineering.html) or [download the eight-page PDF](Engineering-Review.pdf).
+- [Select any of the 213 outlets](https://techdev009.github.io/railform/#climate). Tap a nozzle or choose **Air controls**. Set its opening and both aim angles, then choose **Selected only** to follow that stream. **Inspect fan** exposes the rotating drum. Use **Play** if reduced motion is enabled.
+- The [outlet schedule](Outlet-schedule.csv) lists the exact presentation-model datums and initial aim. [Operating cases](Operating-cases.csv) separate demand-controlled flow from full-flow thermal estimates. Blank cells mark unknown values. Use the [verification register](Verification-register.csv) to record evidence and dispositions.
+- The animated paths describe design intent. Train approval, structural checks, fan selection and calibrated flow data remain open. Individual settings last for the current page. Standalone GLBs omit live controls and diagram effects.
+
+Build the HTML and CSVs with `npm run build`. Refresh the two PDFs with `node scripts/brief.mjs` and `node scripts/engineering-pdf.mjs`. Run `node test-breeze.mjs` in a Playwright installation with Chromium available to check the controls, rendered motion and mobile layout.
+
 ## Explore the models
 
 For offline use, open [index.html](index.html) after extracting the project. Choose any vehicle in the strip to update the 3D model, geometry and export. Drag to orbit, use the zoom buttons or expand the viewer. The cutaway and side buttons also work with static previews if WebGL is unavailable. Open **Full studio** for formation and door finishes. Use [Compare.html](Compare.html) to switch between **Sleep** and **Sit**, open any sleeper, or jump to the two **Chair cars**. The 3D viewers work in a WebGL 2 browser and can be opened individually offline. Extract the ZIP before opening. See [DEPLOY.md](DEPLOY.md) for the GitHub Pages workflow and published asset limits.

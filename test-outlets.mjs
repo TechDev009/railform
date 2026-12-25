@@ -1,3 +1,4 @@
+import {outletPlan} from './src/outlets.js'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {validateBytes} from 'gltf-validator'
@@ -17,6 +18,8 @@ for(const model of ['Vande-Vayu','Vande-Tara','Vande-Tara-Day']){
   assert.equal(gltf.accessors[blades.indices].count/(18*36),12)
   const nozzles=new Set()
   function check(section,count){
+    const schedule=outletPlan(sleeper).filter(port=>port.group===section)
+    assert.equal(schedule.length,count)
     const jet=component(section+' vents - Nozzle opening')
     const coords=gltf.accessors[jet.attributes.POSITION]
     const view=gltf.bufferViews[coords.bufferView]
@@ -30,6 +33,9 @@ for(const model of ['Vande-Vayu','Vande-Tara','Vande-Tara-Day']){
       for(let v=0;v<124;v++)for(let a=0;a<3;a++){
         centre[a]+=file.readFloatLE(offset+(124*i+v)*(view.byteStride||12)+a*4)/124
       }
+      const port=schedule[i]
+      // The throat extends from 29 to 30 mm along the mounting normal at full depth.
+      assert(port.point.every((v,j)=>Math.abs(v+port.normal[j]*.0295*port.depth-centre[j])<.001),port.id)
       nozzles.add(centre.map(x=>x.toFixed(3)).join(','))
     }
   }

@@ -5,7 +5,7 @@ const output='site'
 await rm(output,{recursive:true,force:true})
 await mkdir(output,{recursive:true})
 for(const item of await (await import('node:fs/promises')).readdir('.')){
-  if(['Railform-Design-Brief.pdf','Berth-sections.dxf','licenses'].includes(item)||item.endsWith('.html')||item==='README.md'||item==='DEPLOY.md'||item==='Cooling.md'||item==='Ventilation.md'||item==='Conversion.md'){
+  if(['Engineering-Review.pdf','Engineering.html','Operating-cases.csv','Verification-register.csv','Outlet-schedule.csv','Railform-Design-Brief.pdf','Berth-sections.dxf','licenses'].includes(item)||item.endsWith('.html')||item==='README.md'||item==='DEPLOY.md'||item==='Cooling.md'||item==='Ventilation.md'||item==='Conversion.md'){
     await cp(item,join(output,item),{recursive:true})
   }
 }

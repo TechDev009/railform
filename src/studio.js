@@ -1,3 +1,4 @@
+import {airMotion,air} from './breeze.js'
 import {bays,arrange,centreCar} from './service.js'
 import * as T from 'three'
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js'
@@ -66,7 +67,12 @@ export function studio(canvas,passenger){
     extension.add(other)
   }
   scene.add(extension);extension.visible=false
-  let object,cut=false,mode='perspective',dirty=true
+  let airRig,object,cut=false,mode='perspective',dirty=true
+  const pause=document.getElementById('airPause')
+  if(pause)pause.onclick=()=>{
+    air.paused=!air.paused
+    pause.textContent=air.paused?'Play':'Pause'
+  }
   const walker=passenger?.(canvas,renderer,scene.environment) ?? {active:false}
   if(showcase){controls.enableZoom=false;controls.enablePan=false;controls.rotateSpeed=.65}
   const render=()=>{
@@ -127,7 +133,16 @@ export function studio(canvas,passenger){
     if(object)scene.remove(object)
     object=obj;scene.add(obj);cut=inside
     arrows.visible=view==='air'
-    const full=obj.name==='Railform trio'
+    if(pause)pause.textContent=air.paused?'Play':'Pause'
+    if(arrows.visible&&!airRig){
+      airRig=airMotion(obj,true)
+      scene.add(airRig.group)
+    }
+    if(airRig){
+      airRig.group.visible=arrows.visible
+      if(arrows.visible)airRig.tick(performance.now())
+    }
+  const full=obj.name==='Railform trio'
     extension.visible=full
     ground.scale.x=full?24/25.93:1
     extension.children.forEach(t=>t.scale.x=24/25.93)
@@ -142,7 +157,7 @@ export function studio(canvas,passenger){
     for(const part of (full?obj.children.flatMap(car=>car.children):obj.children)){
       const sliding=part.name.startsWith('Lift pane ')&&parseInt(part.name.slice(10),10)>=bays
       const removeWall=sliding||['Near side','Roof','11 Roof equipment','Near graphics','Cab canopy','Near glazing','Ceiling diffusers','Fan covers','Inlet filter cartridges'].includes(part.name)
-      const removePlant=['Recessed cross-flow fans','Supply fans','Extraction fans','Supply trunk','Exhaust trunk'].includes(part.name)
+      const removePlant=['Fan safety grilles','Recessed cross-flow fans','Intake rotors','Exhaust rotors','Supply fans','Extraction fans','Supply trunk','Exhaust trunk'].includes(part.name)
       part.visible=!(cut&&(removeWall||(!arrows.visible&&removePlant)))
     }
     arrange(obj)
@@ -160,7 +175,8 @@ export function studio(canvas,passenger){
       return
     }
     controls.update()
-    if(dirty){render();dirty=false}
+    if(arrows.visible&&airRig?.tick(performance.now()))dirty=true
+  if(dirty){render();dirty=false}
     requestAnimationFrame(loop)
   }
   loop()

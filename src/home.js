@@ -1,3 +1,4 @@
+import {airMap} from './air-map.js'
 import './section.js'
 import {journey} from './thermal.js'
 import {vehicles} from './vehicles.js'
@@ -133,6 +134,7 @@ for(const [i,v] of vehicles.entries()){
 }
 for(const b of all('[data-time]'))b.onclick=()=>{day=b.dataset.time==='day';room(inside)}
 if(compact)$('#files .section-head p').textContent='This compact edition generates 3D files on demand. Open a vehicle in the studio and select Export GLB. The DXF contains 1:1 berth sections in millimetres.'
+airMap()
 choose(vehicles[0],0)
 room(inside)
 

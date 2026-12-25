@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import {pathToFileURL} from 'node:url'
 import {resolve} from 'node:path'
 import {stat} from 'node:fs/promises'
-const b=await chromium.launch({args:['--enable-unsafe-swiftshader']})
+const b=await chromium.launch(process.platform==='darwin'?{channel:'chromium',args:['--enable-gpu','--use-angle=metal']}:{args:['--enable-unsafe-swiftshader']})
 try{
  const p=await b.newPage({viewport:{width:1440,height:1050}})
  p.setDefaultTimeout(180000)
@@ -16,7 +16,7 @@ try{
   if(/^(https?:|#|mailto:)/.test(h))continue
   try{await stat(resolve(decodeURIComponent(h.split('#')[0])))}catch{missing.push(h)}
  }
- for(let y=0;y<7000;y+=650){
+ for(let y=0;y<9300;y+=650){
   await p.evaluate(y=>scrollTo(0,y),y)
   await p.waitForTimeout(120)
  }
@@ -24,7 +24,7 @@ try{
  await p.screenshot({path:'previews/Website.png',fullPage:true})
  await p.setViewportSize({width:390,height:844})
  await p.goto(pathToFileURL(resolve('index.html')).href)
- for(let y=0;y<8500;y+=650){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(85)}
+ for(let y=0;y<11500;y+=650){await p.evaluate(y=>scrollTo(0,y),y);await p.waitForTimeout(85)}
  await p.evaluate(()=>scrollTo(0,0));await p.waitForTimeout(400)
  await p.screenshot({path:'previews/Website-mobile.png',fullPage:true})
  const overflow=await p.evaluate(()=>({scroll:document.documentElement.scrollWidth,inner:innerWidth}))

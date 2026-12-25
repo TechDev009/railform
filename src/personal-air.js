@@ -1,3 +1,4 @@
+import {outletPlan} from './outlets.js'
 import {sides,pi,paint,steel,alloy,teal} from './workshop.js'
 import {porcelain,graphite,brass} from './finish.js'
 import {bays,bayCentre,sleeper} from './service.js'
@@ -36,6 +37,7 @@ export function circulation(g,deck){
         box(rotor,x,3.492+.046*Math.cos(a),z-s*.027+.046*Math.sin(a),1.3,.018,.003,0,[a+.44,0,0])
       }
       // Narrow intake slots and angled discharge vanes, flush with the liner.
+      section('Fan safety grilles')
       for(let k=0;k<9;k++)box(alloy,x,3.409,z+s*(k*.012-.093),1.322,.018,.004)
       for(let k=0;k<4;k++)box(porcelain,x,3.416,z+s*(.026+k*.02),1.322,.034,.006,0,[-s*.48,0,0])
       for(let k=-3;k<=3;k++)box(housing,x+k*.168,3.403,z,.009,.012,.195)
@@ -74,8 +76,6 @@ function chairOutlets(g){
       feed(g,x,s,1.45,2.991)
       g.box(housing,x,2.99,s*(1.47+edge)/2,.145,.06,1.47-edge,.018)
       g.box(brass,x+.068,2.981,s*(1.47+edge)/2,.007,.006,1.425-edge)
-      g.section('Seat vents')
-      for(let i=0;i<n;i++)nozzle(g,x,2.96,inner+s*(i+.5)*step,0,-1,0)
     }
   }
 }
@@ -92,10 +92,6 @@ function sleeperOutlets(g){
       g.box(housing,(head+rail)/2,2.824,-1.426,.531,.059,.059)
       // Recess the branch into the fixed frame to retain middle-berth headroom.
       g.box(housing,rail,2.824,-.507,.119,.058,1.888,.012)
-      g.section('Transverse berth vents')
-      for(const y of [1.996,2.585,3.166])nozzle(g,head,y,-1.395,0,0,1)
-      g.section('Seat vents')
-      for(const j of [-1,0,1])nozzle(g,rail,2.795,-.458+j*.62,0,-1,0,.15)
 
       // Shallow end plates clear the full stroke of the sliding side seats.
       const end=x+t*1.047
@@ -103,31 +99,14 @@ function sleeperOutlets(g){
       g.box(housing,end,3.492,1.114,.051,.052,.234)
       g.box(housing,end,2.932,1.179,.051,1.12,.12,.012)
       g.box(housing,x+t*.787,2.727,1.179,.527,.058,.118,.011)
-      g.section('Seat vents')
-      nozzle(g,x+t*.58,2.698,1.179,0,-1,0,.15)
-      g.section('Side berth vents')
-      nozzle(g,end-t*.025,t<0?3.106:2.444,1.179,-t,0,0)
     }
   }
 }
 export function personalAir(g){
   if(sleeper)sleeperOutlets(g)
   else chairOutlets(g)
-}
-
-export function airJets(arrow){
-  for(const s of sides){
-    for(const t of sides){
-      const x=t*fanPitch/2
-      arrow(0x15c8ac,[x-.32,2.99,s*.22],[x-.32,3.39,s*.41],.023)
-      arrow(0x15c8ac,[x+.32,3.39,s*.52],[x+.32,2.85,s*.69],.024)
-    }
-    if(sleeper){
-      const x=bayCentre(4)+s*1.004
-      for(const y of [1.996,2.585,3.166])arrow(0x04a7ca,[x,y,-1.36],[x,y,-.88],.022)
-    }else{
-      const x=layout(2).pitch*3*s-.2
-      for(const z of [-1.203,-.708,.284,.751,1.217])arrow(0x04a7ca,[x,2.93,z],[x+.18,2.51,z],.02)
-    }
+  for(const port of outletPlan(sleeper)){
+    g.section(port.group+' vents')
+    nozzle(g,...port.point,...port.normal,port.depth)
   }
 }

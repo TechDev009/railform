@@ -1,3 +1,6 @@
+import {inspection} from './outlets.js'
+import {activePorts} from './breeze.js'
+import {ventPanel} from './vent-panel.js'
 import {sleeper,arrange,furnishing,bayCentre,bayPitch,offset,lastCar,centreCar,triple,firstClass} from './service.js'
 import * as T from 'three'
 import {distanceSeats} from './distance.js'
@@ -63,7 +66,40 @@ export function passenger(canvas,renderer,env){
   scene.environment=env;scene.environmentIntensity=.32
   const keys=new Set(),positions=[],levels=[]
   let x=0,z=0,yaw=0,pitch=0,chair=false,active=false,dirty=true,car=-1,drag,down,clock=0,previous=0,step=0
-  let eye=1.204
+  let eye=1.204,vents
+  function inspectOutlet(port){
+    // Move the inspection camera into the selected row without changing any hardware.
+    const base=offset(lastCar)
+    let target
+    if(!port){
+      sit(false)
+      x=base+3.32
+      z=sleeper?.65:-.205
+      target=[base+3.18,3.475,sleeper?.44:-.44]
+    }else{
+      const [a,b,c]=port.point
+      const side=port.place.startsWith('Side')
+      const mid=base+bayCentre(port.zone-1)
+      if(sleeper){
+        x=mid
+        berthView('bay')
+        x=side?mid:mid+Math.sign(a-(mid-base))*(port.day?.15:.713)
+        z=side?1.12:port.day?c+.16:-.588
+        eye=port.day?1.029:b-1.303-(side?.16:.045)
+      }else{
+        sit(true)
+        x=base+a-.286
+        z=c-Math.sign(c)*.23
+        eye=1.116
+      }
+      target=[base+a,b-(port.day?.164:0),c+(port.day?0:.086)]
+      passengerBay(car,x-base,true,side)
+    }
+    const dx=target[0]-x,dy=target[1]-1.303-(chair?eye:1.565),dz=target[2]-z
+    yaw=Math.atan2(-dx,-dz)
+    pitch=Math.atan2(dy,Math.hypot(dx,dz))
+    refresh()
+  }
   const refresh=()=>{dirty=true}
   function berthView(mode){
     const k=clamp(Math.floor((x-offset(car)+8.85)/bayPitch),0,7)
@@ -124,7 +160,7 @@ export function passenger(canvas,renderer,env){
     if(positions.length)return
     for(const [i,source] of trio.children.entries()){
       const clone=source.clone()
-      if(i===lastCar)registerWindows(clone,refresh)
+      if(i===lastCar){registerWindows(clone,refresh);vents=ventPanel(canvas,cam,clone,inspectOutlet,refresh)}
       for(const group of clone.children){
         group.visible=!['01 Forward bogie','02 Rear bogie','03 Underframe and cabinets','11 Roof equipment','Near graphics','Far graphics'].includes(group.name)
         if(i<lastCar&&group.name==='Rear gangway'||i>0&&group.name==='Forward gangway')group.visible=false
@@ -148,6 +184,7 @@ export function passenger(canvas,renderer,env){
     const next=carAt(x)
     if(next===car)return
     car=next
+    vents.setActive(car===lastCar)
     if(sleeper){
       const inspection=$('#sleepView option[value="carriage"]')
       inspection.hidden=inspection.disabled=firstClass(car)
@@ -212,21 +249,15 @@ export function passenger(canvas,renderer,env){
     renderer.setPixelRatio(Math.min(1.5,Math.max(1,devicePixelRatio)))
     renderer.toneMappingExposure=1.01
     jump(i);resize()
-  if(i===lastCar&&/^#(sleep-)?(fans|vents)$/.test(location.hash)){
-    if(location.hash.endsWith('fans')){
-      sit(false)
-      x=offset(i)+4.46
-      pitch=.47
-    }else if(sleeper){
-      yaw=.33;pitch=.21
-    }else{
-      sit(true)
-      z=-.30;yaw=.28;pitch=.88
+      const link=inspection(location.hash)
+    if(i===lastCar&&link){
+      frame()
+      vents.show(activePorts().find(p=>p.number===link.number),!link.fan)
+      if(link.fan)vents.inspect()
     }
-    refresh()
-  }
   }
   function leave(){
+    vents.setActive(false)
     active=false;keys.clear();down=null;drag=null
     windowPane.opacity=paneOpacity
     renderer.setPixelRatio(Math.max(1.5,Math.min(2,devicePixelRatio)))
@@ -263,6 +294,7 @@ export function passenger(canvas,renderer,env){
       clock+=dt*9
       step=matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.sin(clock)*.013
     }else if(step){step=0;refresh()}
+    if(car===lastCar&&vents.tick(now))dirty=true
     if(!dirty)return
     cam.position.set(x,1.303+(chair?eye:1.565)+step,z)
     cam.rotation.set(pitch,yaw,0,'YXZ')
@@ -279,7 +311,7 @@ export function passenger(canvas,renderer,env){
   $('#recenter').onclick=()=>jump(car)
   document.addEventListener('keydown',e=>{
     if(!active||e.altKey||e.metaKey||e.ctrlKey)return
-    if(e.code==='Escape'){$('#exit').click();return}
+    if(e.code==='Escape'){if(vents.isOpen())vents.close();else $('#exit').click();return}
     if(e.target.matches('select,input')&&e.code.startsWith('Arrow'))return
     if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight'].includes(e.code)){
       e.preventDefault();keys.add(e.code)

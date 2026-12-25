@@ -240,3 +240,79 @@ header .btn span{display:none}
 .segmented button{padding-inline:8px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
+
+/* Product plates share the same ink, orange selection line and dimension ticks. */
+:root{--ink:#13232b;--tone:#495b63;--accent:#cf4114;--light:#f0f3f2;--line:#ced7d7}
+header{background:#fff}
+header .wrap{height:76px}
+header .btn,.identity .btn,.btn.white{border-radius:4px}
+#fleet{background:linear-gradient(162deg,#f8f9f7 30%,#e8eeef)}
+.hero{min-height:clamp(520px,67vh,840px)}
+.hero .kicker,.mapHeader a,.socket span,.airJump span{font:500 12px/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+#fleet .kicker:before{width:22px}
+h1{font-weight:800;letter-spacing:-.072em}
+h1 span{color:#355962}
+.airJump{font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:12px;margin-top:26px}
+.airJump span{color:#05665f;border-right:1px solid #a9bcbe;padding-right:12px}
+.segmented,.tools,.segmented button,.role span,.thermal,.diagram,figure,.air img,.drawing,.heatLoads button{border-radius:4px}
+.segmented{padding:3px;gap:1px}
+.views{left:7%;right:auto}
+.views button{border-radius:3px}
+#choices button{padding-block:16px 19px}
+#choices [aria-pressed=true]{background:#eaf1ef}
+#choices img{width:87%}
+#choices strong,.link{font-weight:750}
+.section-head p,.roomtext p{max-width:63ch}
+#interiors .roomtext p{width:72%}
+#climate{background:#0c202a;--line:#314752;--tone:#c2cfd4}
+.airMap{border-block:1px solid #46606a;margin-bottom:58px;padding:30px 0}
+.mapHeader,.mapBody{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.mapHeader .segmented{background:#243b47}
+.mapHeader button[aria-pressed=true],.mapHeader button:hover{background:#a7eed9;color:#123237}
+.mapHeader a,.socket span{color:#96ebd4}
+.mapBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,25%);gap:5%;margin-top:30px}
+.mapBody p{font-size:14px;line-height:1.6}
+.mapScroll{overflow-x:auto;scrollbar-color:#547781 #172f39;padding-bottom:10px}
+#outletMap{display:grid;grid-template-columns:repeat(17,1fr);padding:13px 16px;gap:6px;min-width:700px;border:1px solid #476574;border-radius:18px;background:#122b36}
+#outletMap.nightMap{grid-template-columns:repeat(16,1fr)}
+#outletMap button{font:13px var(--mono);color:#e1eeee;min-height:32px;border:1px solid #557780;border-radius:4px;background:#213f4c;border-right:3px solid #60858d}
+#outletMap.nightMap button:nth-child(8n+1),#outletMap.nightMap button:nth-child(8n+2),#outletMap.nightMap button:nth-child(8n+3),#outletMap.nightMap button:nth-child(8n+7){border-left:3px solid #60858d;border-right:1px solid #557780}
+#outletMap button.sideBerth{background:#21444a}
+#outletMap button:is([aria-pressed=true],:hover){color:#12232c;background:#a7eed9;border-color:#a7eed9}
+#outletMap span{grid-column:1/-1;grid-row:4;font:11px var(--mono);padding:3px;color:#9bb1b8;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+#outletMap.nightMap span{grid-row:5}
+.socket h3{margin:10px 0;font-size:clamp(22px,2.2vw,36px);letter-spacing:-.04em}
+.socket .btn{margin-top:24px}
+.airViews img{border-radius:3px}
+.resource.dossier{color:#0c605a;font-size:18px}
+.resource.dossier small{color:inherit}
+#files .resource{min-height:62px}
+@media(max-width:1150px){.identity .btn{font-size:13px;padding:0 11px}.mapBody{gap:24px}.airJump{flex-wrap:wrap;gap:7px}}
+@media(max-width:950px){
+ header .wrap{height:auto}
+ .mapBody{grid-template-columns:minmax(0,1fr)}
+ .socket{display:grid;grid-template-columns:1fr auto;gap:4px}
+ .socket h3{margin:0}
+ .socket .btn{grid-column:2;grid-row:1/4;align-self:center;margin:0}
+ .hero{min-height:470px}
+ .airJump{font-size:12px}
+}
+@media(max-width:740px){
+ .hero{min-height:0}
+ .views{left:50%;right:auto}
+ #interiors .roomtext p{width:100%}
+ .mapHeader{align-items:flex-start;flex-direction:column;gap:14px}
+ .mapBody{margin-top:18px}
+ .mapHeader .segmented{width:100%}
+ .mapHeader button{flex:1;font-size:12px;padding:9px 2px;white-space:nowrap}
+ .socket{display:block}
+ .socket h3{margin:5px 0}
+ .socket .btn{margin-top:14px}
+ .airMap{margin-bottom:32px}
+ .airJump{margin-top:15px}
+ header nav{gap:5px;font-size:11px}
+ .airViews p{font-size:14px}
+ .mapScroll{scroll-snap-type:x proximity}
+ #outletMap button{scroll-snap-align:center}
+}
+@media(max-width:395px){header nav{font-size:10px}.identity .btn{font-size:12px}.airJump span{font-size:11px}.thermal{padding:19px}}
